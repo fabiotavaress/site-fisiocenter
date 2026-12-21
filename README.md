@@ -1,10 +1,11 @@
 # Site Fisiocenter
 
-Site da **Clínica Fisiocenter**, *Movimento é tratamento*. [preencher: cidade] – MG.
+Site da **Fisiocenter**, clínica de fisioterapia em **Ipatinga – MG**, fundada em agosto de 1999.
 
 Site estático (HTML + CSS + JavaScript puro, sem build), no mesmo padrão do site da Longevi.
 
-Repositório: https://github.com/fabiotavaress/site-fisiocenter
+- Repositório: https://github.com/fabiotavaress/site-fisiocenter
+- Site atual (a ser substituído): https://fisiocenteripatinga.com.br (WordPress 5.2.21)
 
 ## Estrutura
 
@@ -13,61 +14,72 @@ Repositório: https://github.com/fabiotavaress/site-fisiocenter
 | `index.html` | Página única com todas as seções |
 | `css/style.css` | Estilos. Cores da marca no topo (`:root`) |
 | `js/main.js` | Menu do celular, animações de entrada, carrossel e sombra do cabeçalho |
-| `assets/img/` | Logo, emblema, favicon e imagem de compartilhamento |
-| `assets/img/equipe/` | Fotos dos fisioterapeutas (rosto quadrado) |
-| `assets/img/convenios/` | Logos dos planos de saúde |
+| `assets/img/` | Logo, favicons, fachada e fotos dos serviços |
+| `assets/img/convenios/` | Os 21 logos dos planos de saúde |
 
-Seções, na ordem: capa · tratamentos · avaliações · ortopédica · pilates · como funciona · estrutura · convênios · equipe · contato.
+Seções, na ordem: capa · tratamentos · RPG · escoliose · a clínica · convênios · contato.
 
-## O que ainda falta preencher
+## Dados da clínica (já no site)
 
-Tudo o que falta está marcado no código como `[preencher: ...]`. Para ver a lista inteira:
+| | |
+| --- | --- |
+| Endereço | R. Divinópolis, 25 — Centro, Ipatinga – MG |
+| Telefone | (31) 3821-3554 |
+| WhatsApp | (31) 98823-2913 |
+| E-mail | contato@fisiocenteripatinga.com.br |
+| Horário | Segunda a sexta, 07:30–11:30 e 13:30–19:30 |
+| Registro | RE 1198/MG |
+| Fundação | Agosto de 1999 · sede própria desde agosto de 2009 |
 
-```bash
-grep -rn "\[preencher" index.html css/style.css
-```
+**Fisioterapeutas**: Drª Celine de Pinho Tavares (CREFITO 4/27529) e Drª Fernanda Teixeira de Souza Drumond (CREFITO 4/150787F).
 
-### Dados da clínica
-- [ ] Cidade (aparece no `<title>`, na capa, no contato e no rodapé)
-- [ ] Endereço completo e CEP
-- [ ] Número do WhatsApp — hoje está o falso `5531900000000`
-- [ ] Horário de atendimento (semana e sábado)
-- [ ] Instagram
-- [ ] Mapa do Google (Maps → Compartilhar → Incorporar um mapa) na seção de contato
-- [ ] Responsável técnico: nome + CREFITO, no rodapé
+**Serviços**: RPG · Ortopedia e Traumatologia · Hidroterapia · Pilates · Exercícios científicos para escoliose.
 
-### Conteúdo
-- [ ] Equipe: nome, CREFITO e formação de cada fisioterapeuta
-- [ ] Convênios atendidos (um `<li class="plan">` por plano)
-- [ ] Avaliações do Google Maps (copiar um `<article class="rv-card">` por avaliação)
-- [ ] Pilates: quantos alunos por horário e de quanto em quanto tempo a série é revista
-- [ ] Duração da avaliação, na seção "Como funciona"
-- [ ] Conferir se a lista de tratamentos bate com o que a clínica realmente oferece
+Tudo isso veio do site antigo (páginas Home, Sobre, Serviços, Convênios e Contato) — nada foi inventado.
 
-### Identidade visual
-- [ ] Logo (`assets/img/logo-fisiocenter.png`, fundo transparente, altura 44px no menu)
-- [ ] Emblema branco da capa (`assets/img/emblema-branco.png`)
-- [ ] Favicon (`favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`)
-- [ ] Imagem de compartilhamento (`og-image.jpg`, 1200×630)
-- [ ] **Cores**: estão como provisórias no `:root` do `style.css` — petróleo `#0f5e6b` e terracota `#e07a46`. Trocar pelos tons exatos da logo. Mudou ali, muda no site inteiro.
+## Cores
 
-### Fotos
-Os espaços tracejados com o texto da foto são `<div class="ph" data-ph="...">`. Para colocar a foto de verdade, trocar a `div` por uma `<img>`:
+Tiradas da própria logo, com o conta-gotas:
 
-```html
-<img src="assets/img/estrutura-recepcao.jpg" alt="Recepção da Fisiocenter" width="800" height="600">
-```
+| Variável | Valor | Onde |
+| --- | --- | --- |
+| `--verde` | `#009269` | verde do "Fisio" — títulos destacados, ícones |
+| `--lima` | `#a9dd76` | verde do "Center" — apoio, em fundo escuro |
+| `--verde-600` | `#00805c` | fundo de botão com texto branco |
+| `--verde-700` | `#00714f` | link e texto verde em fundo claro |
+| `--lima-700` | `#4e7d2b` | o lima escurecido, para texto em fundo claro |
 
-- [ ] Atendimento ortopédico
-- [ ] Estúdio de pilates
-- [ ] Recepção, sala de atendimento, estúdio e equipamentos
-- [ ] Rostos da equipe
-- [ ] Foto da clínica ou da equipe para o painel da capa (hoje é o emblema)
+Os tons `-600`/`-700` existem porque o verde da logo, puro, tem contraste 3,95:1 sobre branco — passa para título grande, não para texto pequeno. Botão, link e rótulo usam os escurecidos, que passam em AA.
+
+## O que ainda falta
+
+### Confirmar com a clínica
+- [ ] **Horário**: o site antigo diz `07:30–11:30 / 13:30–19:30`, mas a porta da clínica (foto da fachada) diz `7:30 às 12:00 / 13:30 às 19:30`. O site novo está com a versão do site. Qual vale?
+- [ ] **Atende sábado?** O site antigo só falava de segunda a sexta.
+- [ ] **Drª Sílvia Miranda Sousa Fófano**, cofundadora, não aparecia na lista de fisioterapeutas do site antigo. Ela ainda atende? Se sim, falta o CREFITO e a formação.
+- [ ] **Amil** e **Promédico** tinham logo no site antigo mas não estavam na lista escrita de convênios. Estão valendo?
+- [ ] **Metasita** ou **Metazita**? O texto do site dizia "Metasita"; o arquivo do logo, "METAZITA".
+- [ ] **Hidroterapia**: a piscina é da clínica ou de parceiro?
+- [ ] Responsável técnico (nome + CREFITO) no rodapé — exigido pelo COFFITO na publicidade de clínicas. Hoje o rodapé só traz o RE 1198/MG.
+
+### Imagens
+- [ ] **Fotos dos serviços**: as cinco que vieram do site antigo parecem de banco de imagens, não da clínica. Fotos reais do atendimento valeriam muito mais.
+- [ ] **Fotos das fisioterapeutas** para a seção "A clínica" (o site antigo não tinha nenhuma).
+- [ ] **`og-image.jpg`** (1200×630): é a imagem que aparece quando alguém compartilha o link no WhatsApp. Ainda não existe.
+- [ ] A foto da fachada é de 2014 e está um pouco escura. Uma nova deixaria a capa bem melhor.
+
+### Conteúdo que pode entrar
+- [ ] **Avaliações do Google**: o CSS (`.rv*`) e o JavaScript do carrossel já estão prontos e testados, só sem a seção no HTML. Para trazer de volta, pegar o bloco `<section class="section reviews" id="avaliacoes">` do primeiro commit (`git show b826855:index.html`).
+- [ ] **Notícias / blog**: o site antigo tinha 10 artigos sobre postura, hérnia de disco, osteoporose etc. Nada disso foi trazido. Se for para manter, vale decidir entre recriar as páginas ou deixar só no Instagram.
 
 ### Publicação
-- [ ] Criar o repositório no GitHub e dar o primeiro `push`
-- [ ] Escolher onde hospedar (Cloudflare Pages, como o da Longevi, ou GitHub Pages)
-- [ ] Domínio próprio e atualizar as URLs do `<head>` (`canonical` e `og:url`, hoje `fisiocenter.com.br`)
+- [ ] Primeiro `push` para o GitHub
+- [ ] Escolher a hospedagem (Cloudflare Pages, como o da Longevi, ou GitHub Pages)
+- [ ] Apontar o domínio `fisiocenteripatinga.com.br` para a nova hospedagem
+
+## O que foi deixado de fora de propósito
+
+O site antigo tinha texto de exemplo do tema que nunca foi trocado — "Professional surgeries", "Pet vaccinations" e parágrafos em latim (*Vestibulum commodo volutpat...*) na página de Serviços. Isso não veio.
 
 ## Ver no computador
 
@@ -79,12 +91,12 @@ Depois abrir http://localhost:5501
 
 ## Detalhes que já estão resolvidos
 
-Coisas que custaram caro nos outros sites e já vieram prontas aqui:
+Coisas que custaram caro e já vieram prontas:
 
 - **Menu do celular cobre a tela toda**: o fundo leitoso do cabeçalho fica num pseudo-elemento, não no próprio cabeçalho. `backdrop-filter` faz o elemento virar a referência de quem é `position: fixed` dentro dele — com ele no `.site-header`, o menu ficava preso na altura da barra.
 - **F5 volta para onde você estava**: a posição da rolagem fica guardada no `sessionStorage`. Clicar num link do menu logo depois de abrir a página também conta como "a pessoa se moveu", senão ela era puxada de volta.
 - **O `#ancora` some do endereço** depois de rolar até a seção, para o link ficar limpo ao compartilhar.
 - **Navegador de dentro do Instagram/Facebook**: a barra do app aparece e some ao rolar e muda a altura da tela, fazendo a capa "pular". A altura fica travada na da abertura da página.
 - **Botão flutuante do WhatsApp** só aparece depois de rolar — na capa já tem o botão grande.
-- **Avaliações embaralhadas** a cada visita, para nenhuma ficar sempre em último.
+- **Dados da clínica em `schema.org`** no `<head>` (endereço, telefone, horário), que é o que o Google lê para mostrar a clínica na busca e no mapa.
 - **Quem prefere menos movimento** (`prefers-reduced-motion`) não vê animação nenhuma.
