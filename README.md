@@ -37,6 +37,28 @@ Seções, na ordem: capa · tratamentos · RPG · escoliose · a clínica · con
 
 Tudo isso veio do site antigo (páginas Home, Sobre, Serviços, Convênios e Contato) — nada foi inventado.
 
+## Linguagem visual
+
+A Fisiocenter segue **os mesmos padrões** dos sites da Longevi e do Recanto da Lagoa
+(HTML/CSS/JS puro sem build, tokens no `:root`, botões em caixa alta, rótulo com filete,
+`reveal` com `--d`, estados `is-scrolled` / `is-visible` / `at-footer`, WhatsApp flutuante
+que some no rodapé, rodapé com a assinatura do desenvolvedor), mas **a arte é própria** —
+não é cópia de nenhum dos dois.
+
+O ponto de partida é o que a fisioterapia faz: devolver **amplitude de movimento**.
+Daí saem os dois motivos que só existem aqui:
+
+| Motivo | O que é | Onde aparece |
+|---|---|---|
+| **Arco** | Um traço curvo **aberto**, em três passadas deslocadas entre si — o rastro de um movimento, não um círculo fechado | Canto superior direito da capa |
+| **Escala** | Quatro barras curtas de altura crescente, como uma régua de ganho de amplitude | Antes de cada rótulo de seção; em tamanho grande, com máscara diagonal, no fundo da seção escura |
+
+Outras escolhas que diferenciam:
+
+- **Capa alinhada à esquerda** em coluna única, com uma faixa panorâmica da clínica encostada na base (a Longevi divide a tela em duas; o Loteamento centraliza tudo sobre uma foto).
+- **Caixinhas com filete lima na lateral** em vez de medalha quadrada com ícone.
+- **Serifada (Cormorant) reservada** para a frase institucional e os nomes da equipe.
+
 ## Cores
 
 Tiradas da própria logo, com o conta-gotas:
