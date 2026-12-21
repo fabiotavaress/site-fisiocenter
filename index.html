@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fisiocenter | Fisioterapia, Pilates e Reabilitação em [preencher: cidade]</title>
+  <meta name="description" content="Clínica Fisiocenter: fisioterapia ortopédica, neurológica, pilates clínico e RPG. Avaliação detalhada, tratamento individual e acompanhamento até a alta. Agende pelo WhatsApp.">
+  <meta name="theme-color" content="#0f5e6b">
+  <link rel="canonical" href="https://fisiocenter.com.br/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Fisiocenter">
+  <meta property="og:title" content="Fisiocenter | Movimento sem dor">
+  <meta property="og:description" content="Fisioterapia, pilates clínico e reabilitação em [preencher: cidade]. Avaliação detalhada e tratamento individual.">
+  <meta property="og:url" content="https://fisiocenter.com.br/">
+  <meta property="og:image" content="https://fisiocenter.com.br/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://maps.google.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=1">
+
+  <script>
+    document.documentElement.classList.add('js', 'on-capa');
+    /* Safari do iPhone: a capa passa por baixo da barra transparente dele; os outros navegadores nao */
+    (function (u) {
+      if (/iP(hone|ad|od)/.test(u) && /Safari/.test(u) && !/CriOS|FxiOS|EdgiOS|GSA|OPiOS|DuckDuckGo|Instagram|FBAN|FBAV/.test(u))
+        document.documentElement.classList.add('ios-safari');
+    })(navigator.userAgent);
+    /* Navegador de dentro do Instagram/Facebook/TikTok: a barra do app aparece e some ao rolar e muda
+       a altura da tela, fazendo a capa "pular". Aqui a altura fica travada na da abertura da pagina
+       (so muda se a largura mudar, ao girar o celular). */
+    (function (u) {
+      if (!/Instagram|FBAN|FBAV|FB_IAB|FBIOS|musical_ly|TikTok|Snapchat|LinkedInApp/.test(u)) return;
+      var d = document.documentElement, w = -1;
+      d.classList.add('in-app');
+      function lock() {
+        var h = window.innerHeight;
+        if (window.innerWidth === w || h < 200) return;
+        w = window.innerWidth;
+        d.style.setProperty('--svh', h / 100 + 'px');
+        d.style.setProperty('--lvh', h / 100 + 'px');
+      }
+      lock();
+      window.addEventListener('resize', lock);
+    })(navigator.userAgent);
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- icones usados pelo site (<use href="#i-xxx">) -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.47 1.34 4.98L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.24h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.04-5.16-2.92-7.04A9.88 9.88 0 0 0 12.04 2Zm0 1.84c2.17 0 4.2.85 5.74 2.38a8.07 8.07 0 0 1 2.38 5.74c0 4.48-3.64 8.12-8.12 8.12a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.08.81.82-3-.19-.31a8.07 8.07 0 0 1-1.24-4.31c0-4.48 3.64-8.12 8.12-8.12Zm-2.6 3.9c-.17 0-.45.06-.69.31-.24.25-.9.88-.9 2.15 0 1.27.92 2.49 1.05 2.66.13.17 1.8 2.86 4.45 3.9 2.2.87 2.65.7 3.13.65.48-.04 1.54-.63 1.76-1.24.22-.61.22-1.13.15-1.24-.07-.11-.24-.17-.5-.3-.26-.13-1.54-.76-1.78-.85-.24-.09-.41-.13-.59.13-.17.26-.67.85-.82 1.02-.15.17-.3.2-.56.07-.26-.13-1.1-.41-2.1-1.3-.78-.69-1.3-1.55-1.45-1.81-.15-.26-.02-.4.11-.53.12-.12.26-.3.39-.46.13-.15.17-.26.26-.43.09-.17.04-.33-.02-.46-.07-.13-.58-1.4-.8-1.92-.21-.5-.42-.43-.58-.44h-.5Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.25 7.5 12.5 7.5 12.5s7.5-7.25 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 1.9a8.1 8.1 0 1 1 0 16.2 8.1 8.1 0 0 1 0-16.2ZM11 6.5v6l4.8 2.9.9-1.5-4.2-2.5V6.5H11Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9.6 16.2 5.4 12l-1.4 1.4 5.6 5.6 12-12-1.4-1.4z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="currentColor" d="m13.2 5.6-1.4 1.4 4 4H4v2h11.8l-4 4 1.4 1.4L20 12z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.7.1.3 0 .7-.2 1l-2.3 2.1Z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.4.36 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.4.17-1 .36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.1 0-3.5 0-4.7.07-1.1.05-1.7.23-2.1.39-.5.2-.9.44-1.3.84-.4.4-.64.8-.84 1.3-.16.4-.34 1-.39 2.1C2.6 9.9 2.6 10.3 2.6 12s0 2.1.07 3.3c.05 1.1.23 1.7.39 2.1.2.5.44.9.84 1.3.4.4.8.64 1.3.84.4.16 1 .34 2.1.39 1.2.07 1.6.07 4.7.07s3.5 0 4.7-.07c1.1-.05 1.7-.23 2.1-.39.5-.2.9-.44 1.3-.84.4-.4.64-.8.84-1.3.16-.4.34-1 .39-2.1.07-1.2.07-1.6.07-3.3s0-2.1-.07-3.3c-.05-1.1-.23-1.7-.39-2.1a3.5 3.5 0 0 0-.84-1.3 3.5 3.5 0 0 0-1.3-.84c-.4-.16-1-.34-2.1-.39C15.5 4 15.1 4 12 4Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Zm5.1-3.2a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="m14 6-6 6 6 6 1.4-1.4-4.6-4.6 4.6-4.6z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="m10 6 6 6-6 6-1.4-1.4 4.6-4.6-4.6-4.6z"/></symbol>
+</svg>
+
+<header class="site-header" id="topo">
+  <div class="container header-inner">
+    <a class="brand" href="#inicio" aria-label="Fisiocenter — início">
+      <img src="assets/img/logo-fisiocenter.png" alt="Fisiocenter" width="190" height="44" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'brand-text',textContent:'Fisiocenter'}))">
+    </a>
+
+    <nav class="main-nav" id="menu" aria-label="Menu principal">
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#convenios">Convênios</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#contato">Contato</a>
+      <a class="nav-cta" href="https://wa.me/5531900000000?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Fisiocenter." target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg>
+        Agendar
+      </a>
+    </nav>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ====================== CAPA ====================== -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="hero-kicker">
+          Clínica Fisiocenter · [preencher: cidade] – MG
+          <span class="kicker-specs"><br><span>Fisioterapia · Pilates clínico · Reabilitação</span></span>
+        </p>
+        <h1>Voltar a se mover <span class="hl">sem dor</span> é o nosso trabalho</h1>
+        <p class="hero-sub">
+          <span class="sub-desktop">Avaliação detalhada, tratamento montado para o seu caso e acompanhamento de perto até a alta. Uma hora de atenção, só para você.</span>
+          <span class="sub-mobile">Avaliação detalhada, tratamento individual e acompanhamento até a alta.</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/5531900000000?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Fisiocenter." target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg>
+            Agendar avaliação
+          </a>
+          <a class="btn btn-ghost" href="#tratamentos">
+            Ver tratamentos
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+
+        <ul class="hero-chips">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Atendimento individual</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Convênios e particular</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Horários estendidos</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-panel">
+          <!-- [preencher] foto da clínica ou da equipe entra aqui, no lugar do emblema -->
+          <img class="hero-emblem" src="assets/img/emblema-branco.png" alt="" width="360" height="440"
+               onerror="this.style.display='none'">
+          <p class="hero-panel-tag">Movimento é tratamento</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== TRATAMENTOS ====================== -->
+  <section class="section section-cream" id="tratamentos">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Tratamentos</p>
+        <h2>Cada corpo pede <span class="hl">um caminho diferente</span></h2>
+        <p class="lead">Da dor aguda à recuperação depois da cirurgia, passando pela postura e pelo condicionamento. Tudo começa por uma avaliação completa.</p>
+      </header>
+
+      <ul class="cards">
+        <li class="card reveal">
+          <h3>Ortopédica e traumatológica</h3>
+          <p>Coluna, joelho, ombro, tornozelo. Dores crônicas, lesões de esporte e recuperação depois de cirurgia.</p>
+        </li>
+        <li class="card reveal">
+          <h3>Pilates clínico</h3>
+          <p>Em aparelhos, com turma reduzida e exercícios escolhidos a partir da sua avaliação. Força, equilíbrio e controle.</p>
+        </li>
+        <li class="card reveal">
+          <h3>RPG e postura</h3>
+          <p>Reeducação Postural Global para desvios de coluna, encurtamentos e dores que voltam sempre no mesmo lugar.</p>
+        </li>
+        <li class="card reveal">
+          <h3>Neurológica</h3>
+          <p>Reabilitação depois de AVC, Parkinson e outras condições neurológicas. Marcha, equilíbrio e independência.</p>
+        </li>
+        <li class="card reveal">
+          <h3>Pélvica</h3>
+          <p>Incontinência, pós-parto e dor pélvica. Atendimento reservado, em sala fechada.</p>
+        </li>
+        <li class="card reveal">
+          <h3>Domiciliar</h3>
+          <p>Para quem tem dificuldade de sair de casa. O mesmo tratamento, com o fisioterapeuta indo até você.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================== AVALIAÇÕES ====================== -->
+  <section class="section reviews" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Avaliações</p>
+        <h2 id="avaliacoes-titulo">O que dizem <span class="hl">nossos pacientes</span></h2>
+      </header>
+
+      <div class="rv" data-autoplay="5000">
+        <button class="rv-nav rv-prev" type="button" aria-label="Avaliação anterior">
+          <svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg>
+        </button>
+
+        <div class="rv-track" id="rv-track" tabindex="0">
+          <!-- [preencher] copiar as avaliações 5 estrelas do Google Maps da clínica -->
+          <article class="rv-card">
+            <div class="rv-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p>[preencher: avaliação do Google] Texto da avaliação do paciente, copiado do Google Maps.</p>
+            <footer><span class="rv-ini" aria-hidden="true">A</span> <strong>[Nome do paciente]</strong></footer>
+          </article>
+          <article class="rv-card">
+            <div class="rv-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p>[preencher: avaliação do Google] Texto da avaliação do paciente, copiado do Google Maps.</p>
+            <footer><span class="rv-ini" aria-hidden="true">B</span> <strong>[Nome do paciente]</strong></footer>
+          </article>
+          <article class="rv-card">
+            <div class="rv-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p>[preencher: avaliação do Google] Texto da avaliação do paciente, copiado do Google Maps.</p>
+            <footer><span class="rv-ini" aria-hidden="true">C</span> <strong>[Nome do paciente]</strong></footer>
+          </article>
+        </div>
+
+        <button class="rv-nav rv-next" type="button" aria-label="Próxima avaliação">
+          <svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== ORTOPÉDICA (destaque) ====================== -->
+  <section class="section section-soft" id="ortopedica">
+    <div class="container split">
+      <div class="split-media reveal">
+        <!-- [preencher] foto do atendimento ortopédico -->
+        <div class="ph" data-ph="Foto · atendimento ortopédico"></div>
+      </div>
+      <div class="split-text">
+        <p class="eyebrow reveal">Fisioterapia ortopédica</p>
+        <h2 class="reveal"><span class="hl">A dor tem causa</span> — e ela quase nunca está onde dói</h2>
+        <p class="reveal">A avaliação olha o corpo inteiro: como você anda, senta, levanta e distribui o peso. A partir daí o tratamento junta terapia manual, exercício e orientação, na dose que o seu caso pede.</p>
+        <ul class="ticks reveal">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Dor na coluna, hérnia de disco e ciático</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Lesões de joelho, ombro e tornozelo</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Recuperação depois de cirurgia</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Tendinite, bursite e LER/DORT</li>
+        </ul>
+        <a class="btn btn-primary reveal" href="https://wa.me/5531900000000?text=Ol%C3%A1!%20Tenho%20dor%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20de%20fisioterapia%20ortop%C3%A9dica." target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg>
+          Agendar avaliação
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== PILATES (fundo escuro) ====================== -->
+  <section class="section section-deep" id="pilates">
+    <div class="container split split-reverse">
+      <div class="split-media reveal">
+        <!-- [preencher] foto do estúdio de pilates -->
+        <div class="ph ph-dark" data-ph="Foto · estúdio de pilates"></div>
+      </div>
+      <div class="split-text on-dark">
+        <p class="eyebrow reveal">Pilates clínico</p>
+        <h2 class="reveal">Exercício que <span class="hl-accent">trata</span>, não só cansa</h2>
+        <p class="reveal">Turmas de poucos alunos, em aparelhos, com a série montada a partir da sua avaliação de fisioterapia. Quem está saindo de uma lesão e quem quer evitar a próxima treinam no mesmo lugar, com cargas diferentes.</p>
+        <ul class="ticks reveal">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> No máximo [preencher: nº] alunos por horário</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Reformer, Cadillac, Chair e Barrel</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Série revista a cada [preencher: período]</li>
+        </ul>
+        <a class="btn btn-accent reveal" href="https://wa.me/5531900000000?text=Ol%C3%A1!%20Gostaria%20de%20saber%20os%20hor%C3%A1rios%20e%20valores%20do%20pilates%20cl%C3%ADnico." target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg>
+          Ver horários
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== COMO FUNCIONA ====================== -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Do primeiro contato <span class="hl">até a alta</span></h2>
+        <p class="lead">Sem surpresa no meio do caminho: você sabe desde o começo quantas sessões são, o que será feito e quanto custa.</p>
+      </header>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-n">1</span>
+          <h3>Contato</h3>
+          <p>Você chama no WhatsApp e já sai com dia e hora marcados para a avaliação.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-n">2</span>
+          <h3>Avaliação</h3>
+          <p>Cerca de [preencher: duração] de conversa e testes. Saímos com o diagnóstico fisioterapêutico e o plano de tratamento.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-n">3</span>
+          <h3>Tratamento</h3>
+          <p>Sessões individuais, no horário que der certo para você, com o mesmo fisioterapeuta do começo ao fim.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-n">4</span>
+          <h3>Alta e manutenção</h3>
+          <p>Reavaliação, orientação de exercícios para casa e, se fizer sentido, continuidade no pilates.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ====================== ESTRUTURA ====================== -->
+  <section class="section section-cream" id="estrutura">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Estrutura</p>
+        <h2>Um espaço pensado <span class="hl">para tratar</span></h2>
+      </header>
+
+      <!-- [preencher] trocar os espaços reservados pelas fotos da clínica -->
+      <ul class="gallery">
+        <li class="reveal"><div class="ph" data-ph="Foto · recepção"></div><span>Recepção</span></li>
+        <li class="reveal"><div class="ph" data-ph="Foto · sala de atendimento"></div><span>Salas individuais</span></li>
+        <li class="reveal"><div class="ph" data-ph="Foto · estúdio"></div><span>Estúdio de pilates</span></li>
+        <li class="reveal"><div class="ph" data-ph="Foto · equipamentos"></div><span>Equipamentos</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================== CONVÊNIOS ====================== -->
+  <section class="section section-deep" id="convenios" aria-labelledby="convenios-titulo">
+    <div class="container">
+      <header class="section-head on-dark reveal">
+        <p class="eyebrow">Convênios</p>
+        <h2 id="convenios-titulo">Planos de saúde <span class="hl-accent">atendidos</span></h2>
+        <p class="lead">Também atendemos particular, com valor fechado por pacote de sessões.</p>
+      </header>
+
+      <!-- [preencher] um <li> por plano; os logos vão em assets/img/convenios/ -->
+      <ul class="plans reveal">
+        <li class="plan">[preencher: plano 1]</li>
+        <li class="plan">[preencher: plano 2]</li>
+        <li class="plan">[preencher: plano 3]</li>
+        <li class="plan">[preencher: plano 4]</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================== EQUIPE ====================== -->
+  <section class="section" id="equipe">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Equipe</p>
+        <h2><span class="hl">Quem cuida</span> de você</h2>
+      </header>
+
+      <!-- [preencher] um card por fisioterapeuta. Foto de rosto quadrada em assets/img/equipe/nome-rosto.jpg -->
+      <ul class="team">
+        <li class="member reveal">
+          <div class="ph ph-face" data-ph="Foto"></div>
+          <h3>[preencher: nome]</h3>
+          <p class="member-role">Fisioterapeuta · CREFITO-4 [nº]</p>
+          <p class="member-bio">[preencher: formação e especialização]</p>
+        </li>
+        <li class="member reveal">
+          <div class="ph ph-face" data-ph="Foto"></div>
+          <h3>[preencher: nome]</h3>
+          <p class="member-role">Fisioterapeuta · CREFITO-4 [nº]</p>
+          <p class="member-bio">[preencher: formação e especialização]</p>
+        </li>
+        <li class="member reveal">
+          <div class="ph ph-face" data-ph="Foto"></div>
+          <h3>[preencher: nome]</h3>
+          <p class="member-role">Fisioterapeuta · CREFITO-4 [nº]</p>
+          <p class="member-bio">[preencher: formação e especialização]</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ====================== CONTATO ====================== -->
+  <section class="section contact section-cream" id="contato">
+    <div class="container contact-grid">
+      <div class="contact-col reveal">
+        <h2 class="contact-title">Agendamento</h2>
+        <p>O jeito mais rápido é pelo WhatsApp: a gente responde no horário de atendimento e já marca a avaliação.</p>
+        <a class="btn btn-primary" href="https://wa.me/5531900000000?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Fisiocenter." target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg>
+          (31) 9 0000-0000
+        </a>
+        <ul class="contact-list">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <span><strong>Horário</strong><br>Segunda a sexta, [preencher]<br>Sábado, [preencher]</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-insta"></use></svg>
+            <span><strong>Instagram</strong><br><a href="https://instagram.com/[preencher]" target="_blank" rel="noopener">@[preencher]</a></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-col reveal">
+        <h2 class="contact-title">Endereço</h2>
+        <p class="address">
+          <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+          <span>[preencher: rua, número, sala]<br>[preencher: bairro] · [preencher: cidade] – MG<br>CEP [preencher]</span>
+        </p>
+        <!-- [preencher] trocar o src pelo mapa da clínica (Google Maps > Compartilhar > Incorporar um mapa) -->
+        <div class="map ph" data-ph="Mapa · incorporar o Google Maps da clínica"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>Fisiocenter</strong>
+      <span>Movimento é tratamento</span>
+    </div>
+    <p class="footer-legal">
+      Responsável técnico: [preencher: nome] · CREFITO-4 [nº]<br>
+      [preencher: endereço] · [preencher: cidade] – MG
+    </p>
+    <p class="footer-copy">© <span id="ano">2026</span> Fisiocenter. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<a class="whats-float" id="whats-float"
+   href="https://wa.me/5531900000000?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Fisiocenter."
+   target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg aria-hidden="true"><use href="#i-whats"></use></svg>
+</a>
+
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
