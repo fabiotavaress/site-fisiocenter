@@ -313,7 +313,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ---------- Seções ---------- */
-.section { position: relative; padding: 112px 0; }
+/* 84px em cima e embaixo, o respiro do site do Loteamento. Simétrico de
+   propósito: qualquer override de um lado só desequilibra a seção. */
+.section { position: relative; padding: 84px 0; }
 .section-soft { background: var(--soft); }
 .section-cream { background: var(--cream); }
 .section-deep { background: var(--verde-900); color: rgba(255, 255, 255, .8); overflow: hidden; }
@@ -462,7 +464,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .plan:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0, 0, 0, .22); }
 
 /* ---------- Contato ---------- */
-.contact { padding-bottom: 96px; }
 /* Colunas de ALTURA IGUAL: cada uma termina no seu bloco de botões, e o
    margin-top:auto empurra esse bloco para a base — assim os botões das três
    colunas ficam na mesma linha, em vez de cada um parar onde o texto acabou. */
