@@ -138,7 +138,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    o menu do celular ficava preso na altura da barra em vez de cobrir a tela. */
 .site-header::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: rgba(255, 255, 255, .9);
+  /* verde quase branco, a barra inteira. Translúcido de propósito: o blur
+     atrás continua valendo quando a página rola por baixo.
+     Menu sobre este fundo: 7,6:1, bem acima do AA. */
+  background: rgba(233, 246, 241, .93);
   -webkit-backdrop-filter: saturate(1.5) blur(14px);
   backdrop-filter: saturate(1.5) blur(14px);
 }
@@ -569,7 +572,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     position: fixed; inset: var(--header-h) 0 0; z-index: 55;
     flex-direction: column; justify-content: center; gap: 2px;
     padding: 32px var(--gutter) calc(32px + env(safe-area-inset-bottom, 0px));
-    background: #fff;
+    background: #eef8f4;
     opacity: 0; visibility: hidden; transform: translateY(-8px);
     transition: opacity .3s, visibility .3s, transform .3s var(--ease);
     overflow-y: auto;
