@@ -259,37 +259,37 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-actions .btn-outline .icon { width: 18px; height: 18px; transition: transform .25s var(--ease); }
 .hero-actions .btn-outline:hover .icon { transform: translateX(4px); }
 
-/* linha institucional: três fatos separados por um ponto lima.
-   Sem moldura e sem filete em cima — com eles virava tabela. */
-.hero-nota {
+/* três cartões institucionais, logo abaixo dos botões.
+   Colunas iguais e align-items herdado do grid: os três terminam na mesma
+   linha de base mesmo com o terceiro título ocupando duas linhas. */
+.hero-cartoes {
   grid-area: nota; align-self: start;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 7px 15px;
-  margin: 38px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; margin: 30px 0 0; padding: 0; list-style: none;
 }
-/* o ponto vai DEPOIS do item, não antes do seguinte: se a linha quebrar,
-   ele fica no fim da linha de cima em vez de abrir a de baixo solto */
-.hero-nota span { display: inline-flex; align-items: center; gap: 15px; }
-.hero-nota span:not(:last-child)::after {
-  content: ""; width: 4px; height: 4px; flex: none;
-  border-radius: 50%; background: var(--lima);
+.hero-cartoes li {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 15px 13px 14px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(180deg, #fff 0%, var(--verde-50) 100%);
+  box-shadow: 0 1px 2px rgba(0, 64, 46, .04);
 }
+.hero-cartoes .icon { width: 19px; height: 19px; margin-bottom: 9px; color: var(--verde); }
+.hero-cartoes strong {
+  font-size: 13.5px; font-weight: 800; line-height: 1.25;
+  letter-spacing: -.005em; color: var(--verde-800);
+}
+/* 12px cabe "Cuidado individualizado" numa linha só: com 12,5px ele quebrava
+   em duas e os outros dois cartões ganhavam 20px de vazio no pé. */
+.hero-cartoes span { margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 
 /* ---- coluna da casa ---- */
 .hero-foto { grid-area: foto; align-self: center; position: relative; margin: 0; }
-/* a forma orgânica: cantos desiguais, quase sem cor, deslocada em relação
-   à foto para aparecer só nas beiradas */
-.hero-foto::before {
-  content: ""; position: absolute; z-index: 0;
-  inset: -36px -46px -54px -28px;
-  background: linear-gradient(150deg, var(--verde-100) 0%, var(--verde-50) 60%, #f3faf7 100%);
-  border-radius: 46% 54% 38% 62% / 52% 42% 58% 48%;
-  opacity: .8; pointer-events: none;
-}
 .hero-foto img {
   position: relative; z-index: 1; display: block;
   width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
   border-radius: 22px;
-  box-shadow: 0 2px 4px rgba(0, 64, 46, .06), 0 18px 34px -16px rgba(0, 64, 46, .3), 0 42px 70px -40px rgba(0, 64, 46, .45);
+  box-shadow: 0 2px 4px rgba(0, 64, 46, .05), 0 16px 30px -14px rgba(0, 64, 46, .22), 0 36px 62px -38px rgba(0, 64, 46, .32);
 }
 /* o endereço desceu para DEBAIXO da foto: em cima dela o cartão branco
    disputava atenção com o letreiro da clínica */
@@ -306,7 +306,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    quebra parece acidente. */
 @media (min-width: 1000.02px) and (max-width: 1179.98px) {
   .hero-grid { gap: 0 48px; }
-  .hero-nota { gap: 8px 14px; margin-top: 32px; }
+  .hero-cartoes { gap: 8px; margin-top: 26px; }
   /* abaixo de 1180px a coluna de texto não cabe os dois botões lado a lado:
      eles empilham, e aqui saem com a MESMA largura, senão parece acidente */
   .hero-actions { display: grid; grid-template-columns: minmax(0, 290px); gap: 12px; }
@@ -590,9 +590,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   }
   .hero-text { order: 1; align-self: auto; max-width: none; }
   .hero-foto { order: 2; align-self: auto; margin-top: 38px; }
-  .hero-foto::before { inset: -22px -26px -30px -18px; }
   .hero-foto img { border-radius: 18px; }
-  .hero-nota { order: 3; align-self: auto; margin-top: 30px; }
+  .hero-cartoes { order: 3; align-self: auto; margin-top: 28px; }
   .hero h1 { font-size: clamp(32px, 7.4vw, 44px); }
   .hero-sub { max-width: none; font-size: 16.5px; }
   .hero-actions .btn { flex: 1 1 100%; }
@@ -616,15 +615,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Celular ---------- */
 @media (max-width: 620px) {
   .section { padding: 60px 0; }
-  .hero-foto { height: clamp(300px, 42vh, 400px); }
-  .hero-foto figcaption { left: 14px; bottom: 14px; padding: 12px 16px; }
-  /* celular: um fato por linha, com o ponto lima virando marcador na frente */
-  .hero-nota { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .hero-nota span { flex-direction: row-reverse; gap: 10px; }
-  .hero-nota span:last-child::after {
-    content: ""; width: 4px; height: 4px; flex: none;
-    border-radius: 50%; background: var(--lima);
-  }
+  /* celular: duas colunas, e o terceiro cartão — de texto mais longo —
+     ocupa a linha inteira, em vez de sobrar sozinho e apertado */
+  .hero-cartoes { grid-template-columns: 1fr 1fr; }
+  .hero-cartoes li:last-child { grid-column: 1 / -1; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-col .btn:first-of-type { margin-top: 20px; }
   /* só no celular estreito o cartão do Google muda de lugar e o desvio de
