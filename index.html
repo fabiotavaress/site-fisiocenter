@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 
   <script type="application/ld+json">
   {
@@ -137,43 +137,45 @@
 <main id="conteudo">
 
   <!-- ====================== CAPA ======================
-       O arco é o motivo da casa: um traço ABERTO, a trajetória de um
-       movimento. Três passadas deslocadas entre si, como um rastro. -->
+       Duas colunas: a palavra de um lado, a casa do outro. A foto é da
+       própria fachada e vale por si — por isso a capa não tem enfeite
+       nenhum em volta dela. -->
   <section class="hero" id="inicio">
-    <svg class="hero-arco" viewBox="0 0 700 700" fill="none" aria-hidden="true">
-      <path d="M80 600 A520 520 0 0 1 600 80"   stroke="#a9dd76" stroke-width="11" stroke-linecap="round" opacity=".5"/>
-      <path d="M185 585 A430 430 0 0 1 615 155" stroke="#009269" stroke-width="5"  stroke-linecap="round" opacity=".22"/>
-      <path d="M310 565 A330 330 0 0 1 640 235" stroke="#a9dd76" stroke-width="3"  stroke-linecap="round" opacity=".45"/>
-    </svg>
-
     <div class="container hero-grid">
+
       <div class="hero-text">
-        <div class="escala reveal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <p class="hero-kicker reveal">
-          Clínica de Fisioterapia · Ipatinga – MG
+          Clínica de fisioterapia · Ipatinga – MG
           <span>Desde 1999 no Vale do Aço</span>
         </p>
         <h1 class="reveal" style="--d:1">Devolver a amplitude<br>do seu movimento</h1>
-        <p class="hero-sub reveal" style="--d:2">
-          <span class="sub-desktop">RPG, ortopedia e traumatologia, hidroterapia, pilates e exercícios científicos para escoliose — com atendimento personalizado e os principais convênios do Vale do Aço.</span>
-          <span class="sub-mobile">RPG, ortopedia, hidroterapia, pilates e escoliose. Atendimento personalizado e os principais convênios.</span>
-        </p>
+        <p class="hero-sub reveal" style="--d:2">RPG, ortopedia e traumatologia, hidroterapia, pilates e exercícios científicos para escoliose — com atendimento personalizado e os principais convênios do Vale do Aço.</p>
         <div class="hero-actions reveal" style="--d:3">
-          <a class="btn btn-lg" href="https://wa.me/5531988232913?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Fisiocenter%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
+          <a class="btn" href="https://wa.me/5531988232913?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Fisiocenter%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg>
             Agendar avaliação
           </a>
-          <a class="btn btn-outline" href="#tratamentos">Ver tratamentos</a>
+          <a class="btn btn-outline" href="#tratamentos">
+            Ver tratamentos
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
         </div>
       </div>
 
-      <figure class="hero-faixa reveal" style="--d:4">
-        <img src="assets/img/fachada.jpg" alt="Fachada da Fisiocenter, na R. Divinópolis, 25, no Centro de Ipatinga" width="960" height="719">
+      <figure class="hero-foto reveal" style="--d:2">
+        <img src="assets/img/fachada.jpg" alt="Entrada da Fisiocenter na R. Divinópolis, 25, no Centro de Ipatinga" width="960" height="719" fetchpriority="high">
         <figcaption>
-          <span>R. Divinópolis, 25 · Centro de Ipatinga</span>
-          <span><b>Sede própria</b> desde 2009</span>
+          <strong>R. Divinópolis, 25</strong>
+          <span>Centro · Ipatinga – MG</span>
         </figcaption>
       </figure>
+
+      <ul class="hero-selos reveal" style="--d:4">
+        <li><strong>Sede própria</strong><span>desde 2009</span></li>
+        <li><strong>21 convênios</strong><span>e particular</span></li>
+        <li><strong>RE 1198/MG</strong><span>registro da clínica</span></li>
+      </ul>
+
     </div>
   </section>
 
@@ -458,6 +460,6 @@
   <span class="wa-float-btn"><svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg></span>
 </a>
 
-<script src="js/main.js?v=4"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
