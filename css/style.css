@@ -284,7 +284,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-cartoes span { margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--muted); }
 
 /* ---- coluna da casa ---- */
-.hero-foto { grid-area: foto; align-self: center; position: relative; margin: 0; }
+/* align-self:end, não center: assim a legenda do endereço termina na mesma
+   linha de base dos três cartões da coluna de texto. Centrada, a coluna da
+   foto sobrava 17px em cima e 17px embaixo e nada fechava com nada. */
+.hero-foto { grid-area: foto; align-self: end; position: relative; margin: 0; }
 .hero-foto img {
   position: relative; z-index: 1; display: block;
   width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
