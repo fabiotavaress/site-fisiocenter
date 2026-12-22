@@ -207,87 +207,106 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Capa ----------
    Duas colunas que se equilibram: a palavra à esquerda, a casa à direita.
-   Fundo limpo, sem traço nem círculo decorativo — quem carrega a capa é a
-   foto da fachada, e enfeite em volta dela só rouba atenção. */
+   O fundo é branco que vira um verde quase branco lá embaixo — degradê de
+   um passo só, sem mancha. O único grafismo é a forma orgânica atrás da
+   foto, e ela existe para dar profundidade, não para enfeitar. */
 .hero {
-  position: relative;
-  background: linear-gradient(170deg, #fff 0%, #fff 42%, var(--verde-50) 100%);
+  position: relative; overflow: hidden;
+  background: linear-gradient(168deg, #fff 0%, #fff 54%, #f7fbf9 82%, #f1f8f5 100%);
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1.11fr);
   grid-template-areas:
     "texto foto"
-    "selos foto";
+    "nota  foto";
   align-content: center;
-  gap: 0 72px;
+  gap: 0 60px;
   min-height: calc(100vh - var(--header-h) - 1px);
   min-height: calc(calc(100 * var(--svh)) - var(--header-h) - 1px);
-  padding: 48px 0;
+  /* padding-block, nunca o atalho padding: "padding: 56px 0" zera o recuo
+     lateral que vem do .container e o texto cola na borda da tela */
+  padding-block: 56px;
 }
 
-.hero-text { grid-area: texto; align-self: end; max-width: 540px; }
+/* ---- coluna da palavra ---- */
+.hero-text { grid-area: texto; align-self: end; max-width: 520px; }
 .hero-kicker {
-  margin: 0 0 22px; font-size: 12.5px; font-weight: 800;
-  letter-spacing: .2em; text-transform: uppercase; color: var(--verde-700);
+  margin: 0 0 20px; font-size: 12px; font-weight: 800;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--verde-700);
 }
-.hero-kicker span { display: block; margin-top: 7px; letter-spacing: .15em; color: var(--lima-700); }
-.hero h1 { font-size: clamp(34px, 3.7vw, 54px); line-height: 1.05; letter-spacing: -0.035em; }
-.hero-sub { margin: 24px 0 36px; max-width: 500px; font-size: 17.5px; line-height: 1.65; color: var(--muted); }
+.hero h1 {
+  font-size: clamp(32px, 3.4vw, 48px); line-height: 1.07;
+  letter-spacing: -0.032em; font-weight: 800; text-wrap: balance;
+}
+.hero-sub {
+  margin: 22px 0 38px; max-width: 460px;
+  font-size: 17px; line-height: 1.72; color: var(--muted);
+}
 
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-.hero-actions .btn { min-height: 58px; padding: 15px 32px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-actions .btn {
+  min-height: 58px; padding: 16px 24px; border-radius: 999px;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .25s ease, border-color .25s ease, color .25s ease;
+}
+.hero-actions .btn:not(.btn-outline) { box-shadow: 0 14px 30px -12px rgba(0, 114, 79, .75); }
+.hero-actions .btn:not(.btn-outline):hover { transform: translateY(-2px); box-shadow: 0 20px 38px -14px rgba(0, 114, 79, .8); }
+.hero-actions .btn-outline { border-width: 1.5px; }
+.hero-actions .btn-outline:hover { transform: translateY(-2px); }
 .hero-actions .btn-outline .icon { width: 18px; height: 18px; transition: transform .25s var(--ease); }
 .hero-actions .btn-outline:hover .icon { transform: translateX(4px); }
 
-/* linha de credenciais: enche o pé da coluna com informação, não com enfeite */
-.hero-selos {
-  grid-area: selos; align-self: start;
-  display: flex; flex-wrap: wrap; gap: 14px 34px;
-  margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--line);
+/* linha institucional: três fatos separados por um ponto lima.
+   Sem moldura e sem filete em cima — com eles virava tabela. */
+.hero-nota {
+  grid-area: nota; align-self: start;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px 15px;
+  margin: 38px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted);
 }
-.hero-selos li { display: flex; flex-direction: column; gap: 2px; }
-.hero-selos strong { font-size: 14.5px; font-weight: 800; letter-spacing: .01em; color: var(--verde-800); }
-.hero-selos span { font-size: 12.5px; color: var(--muted); }
+/* o ponto vai DEPOIS do item, não antes do seguinte: se a linha quebrar,
+   ele fica no fim da linha de cima em vez de abrir a de baixo solto */
+.hero-nota span { display: inline-flex; align-items: center; gap: 15px; }
+.hero-nota span:not(:last-child)::after {
+  content: ""; width: 4px; height: 4px; flex: none;
+  border-radius: 50%; background: var(--lima);
+}
 
-/* A FOTO: metade da capa, em retrato, recortada na porta para o letreiro
-   da clínica aparecer inteiro. 38% na horizontal deixa a placa centrada;
-   mais à direita entrava a segunda porta e o nome saía de quadro. */
-.hero-foto {
-  grid-area: foto; align-self: center; position: relative; margin: 0;
-  height: clamp(420px, 76vh, 780px);
-  border-radius: 26px; overflow: hidden;
-  box-shadow: 0 40px 80px -34px rgba(0, 64, 46, .45), 0 4px 16px rgba(0, 64, 46, .08);
+/* ---- coluna da casa ---- */
+.hero-foto { grid-area: foto; align-self: center; position: relative; margin: 0; }
+/* a forma orgânica: cantos desiguais, quase sem cor, deslocada em relação
+   à foto para aparecer só nas beiradas */
+.hero-foto::before {
+  content: ""; position: absolute; z-index: 0;
+  inset: -36px -46px -54px -28px;
+  background: linear-gradient(150deg, var(--verde-100) 0%, var(--verde-50) 60%, #f3faf7 100%);
+  border-radius: 46% 54% 38% 62% / 52% 42% 58% 48%;
+  opacity: .8; pointer-events: none;
 }
-.hero-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 38% 36%; }
+.hero-foto img {
+  position: relative; z-index: 1; display: block;
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 2px 4px rgba(0, 64, 46, .06), 0 18px 34px -16px rgba(0, 64, 46, .3), 0 42px 70px -40px rgba(0, 64, 46, .45);
+}
+/* o endereço desceu para DEBAIXO da foto: em cima dela o cartão branco
+   disputava atenção com o letreiro da clínica */
 .hero-foto figcaption {
-  position: absolute; left: 20px; bottom: 20px;
-  display: flex; flex-direction: column; gap: 2px;
-  padding: 15px 22px; border-radius: 14px;
-  background: rgba(255, 255, 255, .95);
-  box-shadow: 0 14px 34px rgba(0, 64, 46, .2);
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 9px;
+  margin-top: 18px; padding-left: 2px;
+  font-size: 13.5px; letter-spacing: .01em; color: var(--muted);
 }
-.hero-foto figcaption strong { font-size: 15.5px; font-weight: 800; color: var(--ink); }
-.hero-foto figcaption span { font-size: 13px; color: var(--muted); }
-
-/* notebook baixinho: aperta a coluna de texto para a foto não espremer */
-@media (min-width: 1000.02px) and (max-height: 800px) {
-  .hero-grid { padding: 28px 0; }
-  .hero-kicker { margin-bottom: 16px; }
-  .hero h1 { font-size: clamp(30px, 3.2vw, 44px); }
-  .hero-sub { margin: 18px 0 28px; font-size: 16.5px; }
-  .hero-actions .btn { min-height: 54px; padding: 13px 28px; }
-  .hero-selos { margin-top: 28px; padding-top: 18px; }
-  .hero-foto { height: clamp(380px, 72vh, 620px); }
-}
+.hero-foto figcaption .icon { width: 17px; height: 17px; color: var(--verde); }
 
 /* computador estreito e tablet deitado: a coluna de texto não cabe os dois
    botões lado a lado, então eles empilham — com a MESMA largura, senão a
    quebra parece acidente. */
-@media (min-width: 1000.02px) and (max-width: 1150px) {
+@media (min-width: 1000.02px) and (max-width: 1179.98px) {
   .hero-grid { gap: 0 48px; }
-  .hero-actions { display: grid; grid-template-columns: minmax(0, 300px); gap: 12px; }
-  .hero-selos { gap: 12px 24px; }
+  .hero-nota { gap: 8px 14px; margin-top: 32px; }
+  /* abaixo de 1180px a coluna de texto não cabe os dois botões lado a lado:
+     eles empilham, e aqui saem com a MESMA largura, senão parece acidente */
+  .hero-actions { display: grid; grid-template-columns: minmax(0, 290px); gap: 12px; }
 }
 
 /* ---------- Seções ---------- */
@@ -560,16 +579,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .main-nav a::after { display: none; }
   .main-nav a.nav-cta { display: inline-flex; align-self: center; margin-top: 22px; padding: 14px 30px; min-height: 54px; font-size: 15px; border-bottom: 0; }
 
-  /* capa: o arco encolhe e a faixa fica mais alta, para a foto não virar um filete */
   /* capa empilhada: a palavra, a foto grande, as credenciais.
      A foto fica ENTRE o texto e os selos para não virar rodapé da capa. */
   .hero-grid {
     display: flex; flex-direction: column; gap: 0;
-    min-height: 0; padding: 36px 0 48px;
+    min-height: 0; padding-block: 36px 48px;
   }
   .hero-text { order: 1; align-self: auto; max-width: none; }
-  .hero-foto { order: 2; align-self: auto; height: clamp(320px, 46vh, 460px); margin-top: 36px; border-radius: 20px; }
-  .hero-selos { order: 3; margin-top: 32px; }
+  .hero-foto { order: 2; align-self: auto; margin-top: 38px; }
+  .hero-foto::before { inset: -22px -26px -30px -18px; }
+  .hero-foto img { border-radius: 18px; }
+  .hero-nota { order: 3; align-self: auto; margin-top: 30px; }
   .hero h1 { font-size: clamp(32px, 7.4vw, 44px); }
   .hero-sub { max-width: none; font-size: 16.5px; }
   .hero-actions .btn { flex: 1 1 100%; }
@@ -595,8 +615,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .section { padding: 60px 0; }
   .hero-foto { height: clamp(300px, 42vh, 400px); }
   .hero-foto figcaption { left: 14px; bottom: 14px; padding: 12px 16px; }
-  .hero-selos { gap: 14px 26px; }
-  .hero-selos li { flex: 1 1 42%; }
+  /* celular: um fato por linha, com o ponto lima virando marcador na frente */
+  .hero-nota { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hero-nota span { flex-direction: row-reverse; gap: 10px; }
+  .hero-nota span:last-child::after {
+    content: ""; width: 4px; height: 4px; flex: none;
+    border-radius: 50%; background: var(--lima);
+  }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-col .btn:first-of-type { margin-top: 20px; }
   /* só no celular estreito o cartão do Google muda de lugar e o desvio de
