@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=7">
 
   <script type="application/ld+json">
   {
@@ -402,43 +402,44 @@
       </header>
 
       <div class="contact-grid">
-        <div class="contact-col reveal">
-          <h3 class="contact-title">Agendamento</h3>
-          <p class="contact-text">O jeito mais rápido é pelo WhatsApp. Também atendemos por telefone, no horário de funcionamento.</p>
-          <a class="contact-phone" href="tel:+553138213554">(31) 3821-3554</a>
-          <a class="btn" href="https://wa.me/5531988232913?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Fisiocenter%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg>
-            Agendar no WhatsApp
-          </a>
-          <ul class="contact-list">
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg>
-              <span><strong>WhatsApp</strong><br><a href="https://wa.me/5531988232913?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Fisiocenter%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">(31) 98823-2913</a></span>
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
-              <span><strong>Horário de funcionamento</strong><br>Segunda a sexta<br>07:30 – 11:30 &nbsp;·&nbsp; 13:30 – 19:30</span>
-            </li>
-            <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
-              <span><strong>E-mail</strong><br><a href="mailto:contato@fisiocenteripatinga.com.br">contato@fisiocenteripatinga.com.br</a></span>
-            </li>
-          </ul>
+        <div class="contact-brand reveal">
+          <img src="assets/img/logo-fisiocenter.png" alt="Fisiocenter" width="216" height="116" loading="lazy">
         </div>
 
         <div class="contact-col reveal" style="--d:1">
-          <h3 class="contact-title">Onde estamos</h3>
+          <h3 class="contact-title">Agendamento</h3>
+          <p class="contact-text">O jeito mais rápido é pelo WhatsApp.</p>
+          <a class="contact-phone" href="tel:+553138213554">(31) 3821-3554</a>
+          <p class="contact-hours">
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+            <span>Segunda a sexta<br>07:30 – 11:30 &nbsp;·&nbsp; 13:30 – 19:30</span>
+          </p>
+          <a class="btn btn-sm" href="https://wa.me/5531988232913?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Fisiocenter%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg> Agendar no WhatsApp
+          </a>
+          <a class="btn btn-outline btn-sm" href="mailto:contato@fisiocenteripatinga.com.br">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Enviar e-mail
+          </a>
+        </div>
+
+        <div class="contact-col reveal" style="--d:2">
+          <h3 class="contact-title">Endereço</h3>
           <p class="contact-address">
             <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
-            <span><strong>R. Divinópolis, 25</strong><br>Centro · Ipatinga – MG</span>
+            <span>R. Divinópolis, 25 – Centro<br>Ipatinga – MG</span>
           </p>
-          <div class="map">
-            <iframe
-              src="https://www.google.com/maps?q=R.%20Divin%C3%B3polis%2C%2025%20-%20Centro%2C%20Ipatinga%20-%20MG&output=embed"
-              title="Mapa com a localização da Fisiocenter"
-              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          </div>
+          <p class="contact-text">Sede própria desde 2009, a poucos minutos do centro de Ipatinga.</p>
+          <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Divin%C3%B3polis%2C%2025%20-%20Centro%2C%20Ipatinga%20-%20MG" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Como chegar
+          </a>
         </div>
+      </div>
+
+      <div class="map reveal">
+        <iframe
+          title="Mapa com a localização da Fisiocenter: R. Divinópolis, 25, Centro, Ipatinga – MG"
+          src="https://maps.google.com/maps?q=R.%20Divin%C3%B3polis%2C%2025%20-%20Centro%2C%20Ipatinga%20-%20MG&amp;z=16&amp;output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
   </section>
@@ -460,6 +461,6 @@
   <span class="wa-float-btn"><svg class="icon" aria-hidden="true"><use href="#i-whats"></use></svg></span>
 </a>
 
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>

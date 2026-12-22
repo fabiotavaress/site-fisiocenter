@@ -441,29 +441,43 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Contato ---------- */
 .contact { padding-bottom: 96px; }
+/* Colunas de ALTURA IGUAL: cada uma termina no seu bloco de botões, e o
+   margin-top:auto empurra esse bloco para a base — assim os botões das três
+   colunas ficam na mesma linha, em vez de cada um parar onde o texto acabou. */
 .contact-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+  display: grid; grid-template-columns: .85fr 1fr 1fr; gap: 48px; align-items: stretch;
   margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--line);
 }
+.contact-brand { align-self: center; }
+.contact-brand img { width: 200px; height: auto; }
+.contact-col { display: flex; flex-direction: column; }
 .contact-title { margin: 0 0 8px; font-size: 24px; }
 .contact-text { margin: 0 0 4px; font-size: 15px; color: var(--muted); }
 .contact-phone {
-  display: inline-block; margin: 6px 0 18px;
+  display: inline-block; align-self: flex-start; margin: 6px 0 14px;
   font-size: 27px; font-weight: 800; letter-spacing: -0.01em; color: var(--verde-700);
 }
 .contact-phone:hover { text-decoration: underline; text-underline-offset: 4px; }
-.contact-address { display: flex; gap: 12px; margin: 6px 0 20px; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.contact-address { display: flex; gap: 12px; margin: 6px 0 14px; font-size: 17px; line-height: 1.5; color: var(--ink); }
 .contact-address .icon { margin-top: 2px; color: var(--verde); }
-.contact-hours { display: flex; gap: 10px; margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.contact-hours { display: flex; gap: 10px; margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: var(--text); }
 .contact-hours .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--verde); }
-.contact-col .btn { max-width: 100%; }
-.contact-list { display: grid; gap: 16px; margin-top: 22px; }
-.contact-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15.5px; }
-.contact-list .icon { margin-top: 2px; color: var(--verde); }
-.contact-list strong { color: var(--ink); }
-.contact-list a:hover { color: var(--verde-700); text-decoration: underline; text-underline-offset: 3px; }
-.map { height: 400px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--soft); box-shadow: var(--shadow-sm); }
-.map iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* todos os botões do contato com a MESMA largura e alinhados à esquerda */
+.contact-col .btn { width: 270px; max-width: 100%; justify-content: flex-start; padding-left: 26px; padding-right: 22px; }
+.contact-col .btn + .btn { margin-top: 10px; }
+.contact-col .btn:first-of-type { margin-top: auto; }
+
+/* ---------- Mapa ----------
+   Mesma moldura e mesma altura dos outros dois sites: largura inteira,
+   abaixo das colunas, 400px, borda fina e cantos arredondados. */
+.map {
+  position: relative; height: 400px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: var(--soft); box-shadow: var(--shadow-sm);
+}
+/* o cartão branco do Google fica no topo do iframe: o iframe é maior e sobe 140px, escondendo o cartão */
+.map iframe { position: absolute; left: 0; top: -140px; display: block; width: 100%; height: calc(100% + 140px); border: 0; }
 
 /* ---------- Rodapé ---------- */
 .site-footer { background: var(--verde-900); color: rgba(255, 255, 255, .82); }
@@ -561,7 +575,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero-actions .btn { flex: 1 1 100%; }
 
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split, .split-reverse, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+  .split, .split-reverse { grid-template-columns: 1fr; gap: 36px; }
+  .contact-grid { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
+  .contact-brand { grid-column: 1 / -1; justify-self: start; }
+  .contact-brand img { width: 170px; }
   .split-media { position: static; }
   .split-reverse .split-media { order: -1; }
   .features-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -569,8 +586,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .facts li:nth-child(odd) { border-left: 0; }
   .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
   .plans { grid-template-columns: repeat(3, 1fr); }
-  .map { height: 320px; }
-  .contact-col .btn { width: 100%; }
+  .map { height: 340px; }
+  .contact-col .btn { width: 100%; justify-content: center; padding-inline: 22px; }
 }
 
 /* ---------- Celular ---------- */
@@ -580,6 +597,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero-foto figcaption { left: 14px; bottom: 14px; padding: 12px 16px; }
   .hero-selos { gap: 14px 26px; }
   .hero-selos li { flex: 1 1 42%; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-col .btn:first-of-type { margin-top: 20px; }
+  /* só no celular estreito o cartão do Google muda de lugar e o desvio de
+     140px passa a cortar o mapa em vez do cartão: aí o iframe volta ao normal */
+  .map { height: 300px; }
+  .map iframe { top: 0; height: 100%; }
   .grid-3, .grid-2, .team, .features-2 { grid-template-columns: 1fr; }
   .plans { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .plan img { max-width: 96px; }
