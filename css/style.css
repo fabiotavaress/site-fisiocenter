@@ -149,10 +149,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .header-inner { display: flex; align-items: center; gap: 28px; height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; margin-right: auto; }
-/* 52px numa barra de 76px = 68%, dentro da faixa dos outros dois sites (Longevi 60%,
-   Loteamento 71%). Fica no alto dela porque esta logo é empilhada, não deitada:
-   com 46px, como o emblema da Longevi, ela sumia ao lado do menu. */
-.brand img { height: 52px; width: auto; }   /* 216x116 na origem: sobra resolução para telas retina */
+/* 46px numa barra de 76px: a medida exata do emblema da Longevi, a pedido, para os
+   dois cabeçalhos baterem. Vale lembrar que esta logo é empilhada e a da Longevi é
+   deitada (emblema + nome lado a lado), então na mesma altura esta ocupa menos largura. */
+.brand img { height: 46px; width: auto; }   /* 216x116 na origem: sobra resolução para telas retina */
 
 .main-nav { display: flex; align-items: center; gap: 26px; }
 .main-nav a {
@@ -571,11 +571,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 1000px) {
-  :root { --header-h: 64px; --gutter: 20px; }
+  :root { --header-h: 68px; --gutter: 20px; }
   body { font-size: 16px; }
   .section { padding: 72px 0; }
   .section-head { margin-bottom: 44px; }
-  .brand img { height: 42px; }
+  .brand img { height: 40px; }
 
   /* menu vira painel de tela cheia; o botão de fora dá lugar ao de dentro */
   .menu-toggle { display: block; }
@@ -629,6 +629,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 620px) {
+  /* terceiro degrau do cabeçalho, igual ao da Longevi: 76 -> 68 -> 60 de barra,
+     com a logo em 46 -> 40 -> 36 */
+  :root { --header-h: 60px; }
+  .brand img { height: 36px; }
   .section { padding: 60px 0; }
   /* celular: duas colunas, e o terceiro cartão — de texto mais longo —
      ocupa a linha inteira, em vez de sobrar sozinho e apertado */
