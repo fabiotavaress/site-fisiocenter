@@ -264,7 +264,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    linha de base mesmo com o terceiro título ocupando duas linhas. */
 .hero-cartoes {
   grid-area: nota; align-self: start;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* auto, não 1fr: em colunas iguais o terceiro título quebrava em duas
+     linhas e os outros dois ficavam com 18px de branco sobrando no pé.
+     Com auto cada cartão recebe a largura do seu próprio texto e a folga
+     restante é dividida igualmente, então os três títulos cabem numa
+     linha e os três cartões têm a mesma altura, cheios até embaixo. */
+  display: grid; grid-template-columns: repeat(3, auto);
   gap: 8px; margin: 30px 0 0; padding: 0; list-style: none;
 }
 .hero-cartoes li {
@@ -309,7 +314,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    quebra parece acidente. */
 @media (min-width: 1000.02px) and (max-width: 1179.98px) {
   .hero-grid { gap: 0 48px; }
-  .hero-cartoes { gap: 8px; margin-top: 26px; }
+  .hero-cartoes { gap: 6px; margin-top: 26px; }
+  /* num notebook de 1024px a coluna de texto encolhe para ~447px: sem
+     apertar o respiro lateral, o terceiro título voltaria a quebrar */
+  .hero-cartoes li { padding-inline: 10px; }
   /* abaixo de 1180px a coluna de texto não cabe os dois botões lado a lado:
      eles empilham, e aqui saem com a MESMA largura, senão parece acidente */
   .hero-actions { display: grid; grid-template-columns: minmax(0, 290px); gap: 12px; }
@@ -595,7 +603,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero-text { order: 1; align-self: auto; max-width: none; }
   .hero-foto { order: 2; align-self: auto; margin-top: 38px; }
   .hero-foto img { border-radius: 18px; }
-  .hero-cartoes { order: 3; align-self: auto; margin-top: 28px; }
+  /* da largura total para baixo sobra espaço, e aí colunas iguais ficam
+     mais arrumadas que larguras proporcionais ao texto */
+  .hero-cartoes { order: 3; align-self: auto; margin-top: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero h1 { font-size: clamp(32px, 7.4vw, 44px); }
   .hero-sub { max-width: none; font-size: 16.5px; }
   .hero-actions .btn { flex: 1 1 100%; }
