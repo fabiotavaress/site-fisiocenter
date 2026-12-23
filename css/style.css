@@ -430,6 +430,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .card-body h3 { margin-bottom: 10px; }
 .card-body p { margin: 0; color: var(--muted); }
 
+/* Sao 5 cartoes numa grade de 3: o ultimo lugar da segunda linha ficava
+   vazio. Em 2 colunas sobrava do mesmo jeito (2+2+1). Em vez de centralizar
+   os que sobram, que so troca o buraco de lugar, o quinto ocupa os dois
+   lugares e fica deitado: foto a esquerda, texto a direita. A linha fecha
+   sem vao, e quem ganha destaque e o tratamento de escoliose, que e o
+   diferencial da clinica e o unico com secao e link proprios. */
+#tratamentos .grid-3 > :nth-child(5) { grid-column: span 2; flex-direction: row; }
+#tratamentos .grid-3 > :nth-child(5) > img {
+  flex: none; width: 46%; height: auto; min-height: 0;
+  aspect-ratio: auto; align-self: stretch;
+}
+#tratamentos .grid-3 > :nth-child(5) .card-body { justify-content: center; padding: 32px 34px; }
+/* .link-arrow tem margin-top:auto para colar no rodape dos cartoes em pe.
+   No cartao deitado, que e bem mais alto que seu texto, esse auto abria um
+   vao entre o paragrafo e o link. Aqui ele anda junto com o texto. */
+#tratamentos .grid-3 > :nth-child(5) .link-arrow { margin-top: 0; padding-top: 18px; }
+#tratamentos .grid-3 > :nth-child(5) h3 { margin-bottom: 12px; font-size: 22px; }
+
 /* ---------- Blocos texto + imagem ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 72px; align-items: start; }
 .split-reverse { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
@@ -541,7 +559,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .contact-title { margin: 0 0 8px; font-size: 24px; }
 .contact-text { margin: 0 0 4px; font-size: 15px; color: var(--muted); }
 .contact-phone {
+  /* -3px: a caixa do telefone ja estava em 562, igual ao "A" e ao relogio.
+     O que desalinhava era o glifo "(", que carrega 3px de lateral vazia que
+     o "A" nao tem (medido desenhando os dois em canvas, 27px/800). A
+     correcao e optica, e so da primeira linha, por isso text-indent. */
   display: inline-block; align-self: flex-start; margin: 6px 0 14px;
+  text-indent: -3px;
   font-size: 27px; font-weight: 800; letter-spacing: -0.01em; color: var(--verde-700);
 }
 .contact-phone:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -553,7 +576,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    flex:1 e min-width:0: sem isso ele encolhia ate a largura do texto mais
    longo (251,6px dos 304 disponiveis) e a segunda linha ficava com folga
    zero, encostada na borda — a um fio de quebrar em qualquer tela. */
-.contact-hours { display: flex; align-items: flex-start; gap: 10px; margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: var(--text); }
+/* o limite e o botao: a linha mais longa chegava a 843,6 e o botao termina
+   em 832 — 11,6px para fora. Em 14px as duas linhas cabem nos 270 sem virar
+   tres nem quebrar no meio da frase. */
+.contact-hours { display: flex; align-items: flex-start; gap: 10px; margin: -6px 0 18px;
+  max-width: var(--btn-w); font-size: 14px; line-height: 1.5; color: var(--text); }
+.contact-address { max-width: var(--btn-w); }
 .contact-hours .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--verde); }
 .contact-hours .horas { flex: 1 1 auto; min-width: 0; text-align: left; }
 /* as duas linhas no mesmo recuo: mesmo display, mesmo alinhamento, margem e
@@ -563,7 +591,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* botões do contato na medida da Longevi: mesma largura, ícone e texto
    começando na mesma linha vertical em todos eles */
-.contact-col .btn { width: 270px; max-width: 100%; justify-content: flex-start; padding-left: 40px; padding-right: 24px; }
+.contact-col { --btn-w: 270px; }
+.contact-col .btn { width: var(--btn-w); max-width: 100%; justify-content: flex-start; padding-left: 40px; padding-right: 24px; }
 .contact-col .btn .icon { width: 22px; height: 22px; }
 .contact-ig { margin-top: 10px; }
 
@@ -721,7 +750,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   }
   .contact-title::before, .contact-title::after { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .5; }
   .contact-text { font-size: 14px; }
-  .contact-phone { margin-bottom: 14px; font-size: 26px; }
+  /* centralizado, a correcao optica tiraria o telefone do centro */
+  .contact-phone { margin-bottom: 14px; font-size: 26px; text-indent: 0; }
   .contact-address, .contact-hours { justify-content: center; text-align: left; }
   .contact-hours, .contact-address {
     margin: 0 auto 20px; padding: 12px 14px; border-radius: 12px;
@@ -734,6 +764,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .map { height: 300px; }
   .map iframe { top: 0; height: 100%; }
   .grid-3, .grid-2, .team, .features-2 { grid-template-columns: 1fr; }
+  /* numa coluna so nao ha vao para fechar: o quinto volta a ser um cartao
+     normal, em pe, senao a foto deitada fica uma tira estreita */
+  #tratamentos .grid-3 > :nth-child(5) { grid-column: span 1; flex-direction: column; }
+  #tratamentos .grid-3 > :nth-child(5) > img { width: 100%; aspect-ratio: 16 / 10; }
+  #tratamentos .grid-3 > :nth-child(5) .card-body { padding: 28px 28px 26px; }
+  #tratamentos .grid-3 > :nth-child(5) h3 { font-size: 19px; }
   .facts { grid-template-columns: 1fr; }
   .facts li { border-left: 0; }
   .facts li + li { border-top: 1px solid var(--line); }
@@ -756,10 +792,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    inteiro. Aqui eles encolhem SO dentro de #convenios: com 21 cartoes baixos
    a mancha ficou curta, e o respiro de 84+60px sobrava em volta dela. */
 #convenios { position: relative; isolation: isolate; }  /* os 72px vem de .section */
-#convenios .section-head { margin-bottom: 42px; }
+/* 860, nao os 780 de .section-head: a frase "Tambem atendemos particular..."
+   precisa de 819,2px para caber numa linha e estava quebrando com "a gente."
+   sozinho na segunda. Alargar o bloco resolve sem diminuir a letra, que
+   segue em 18px. Em telas menores o container encolhe e ela quebra sozinha,
+   como qualquer texto. */
+#convenios .section-head { max-width: 860px; margin-bottom: 42px; }
 
-/* Fundo de foto SO aqui. #escoliose tambem e .section-deep e continua com o
-   verde chapado e as barras: o pedido foi para esta secao. */
 /* A foto entra desfocada e escura, como textura e nao como paisagem. Por isso
    a fachada de 960px basta: o blur de 26px apaga qualquer detalhe que a
    resolucao maior traria. O inset negativo tira as bordas claras que o blur
@@ -773,12 +812,56 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* veu verde por cima da foto: segura o contraste do texto branco e mantem a
    secao dentro da identidade, em vez de virar foto com letra em cima.
    Substitui aqui as barras de lima do .section-deep::after. */
+/* content e position PROPRIOS. Antes vinham de .section-deep::after, a regra
+   das barras de lima; quando ela saiu, este veu virou content:none /
+   position:static e deixou de existir, com o texto branco direto sobre a
+   foto. Nenhuma das tres secoes com fundo depende de outra regra. */
 #convenios::after {
+  content: ""; position: absolute;
   inset: 0; right: auto; bottom: auto; width: 100%; height: 100%;
   background: linear-gradient(180deg,
     rgba(0, 64, 46, .88) 0%, rgba(0, 64, 46, .6) 45%, rgba(0, 64, 46, .88) 100%);
   -webkit-mask-image: none; mask-image: none;
   opacity: 1; z-index: -1;
+}
+
+/* ---------- Fundo fosco: escoliose e tratamentos ----------
+   Mesmo principio dos convenios: foto desfocada por baixo, veu por cima. O
+   veu muda de cor conforme a secao, porque o que ele protege e o texto.
+   1800x1000 basta nas duas: com blur de 24px, resolucao maior nao aparece
+   na tela, so no peso do arquivo. */
+
+/* escoliose: fundo escuro, texto branco -> veu verde, como nos convenios */
+#escoliose { position: relative; isolation: isolate; }
+#escoliose::before {
+  content: ""; position: absolute; inset: -60px; z-index: -1;
+  background: url("../assets/img/fundo-escoliose.jpg") center 40% / cover no-repeat;
+  filter: blur(24px) saturate(.58) brightness(.66);
+  opacity: .85; pointer-events: none;
+}
+#escoliose::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg,
+    rgba(0, 64, 46, .9) 0%, rgba(0, 64, 46, .62) 45%, rgba(0, 64, 46, .9) 100%);
+  pointer-events: none;
+}
+
+/* tratamentos: fundo claro, texto escuro -> veu creme, e bem mais opaco. Com
+   .86 no ponto mais fino o fundo efetivo fica em torno de 223 de brilho, que
+   mantem o texto --ink bem acima do minimo de contraste. Abaixo disso a foto
+   comeca a competir com a leitura. */
+#tratamentos { position: relative; isolation: isolate; }
+#tratamentos::before {
+  content: ""; position: absolute; inset: -60px; z-index: -1;
+  background: url("../assets/img/fundo-servicos.jpg") center 42% / cover no-repeat;
+  filter: blur(26px) saturate(.5) brightness(1.04);
+  opacity: .9; pointer-events: none;
+}
+#tratamentos::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg,
+    rgba(247, 246, 241, .94) 0%, rgba(247, 246, 241, .86) 45%, rgba(247, 246, 241, .94) 100%);
+  pointer-events: none;
 }
 
 /* ---------- Convenios: colunas por largura ----------
