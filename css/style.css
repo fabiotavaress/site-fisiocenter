@@ -628,7 +628,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- WhatsApp flutuante ---------- */
 .wa-float {
   position: fixed; right: 22px; bottom: 22px; z-index: 70;
-  display: flex; align-items: center; gap: 12px;
+  display: flex; align-items: center;
   /* só aparece depois que a pessoa rola: na capa já tem o botão grande */
   opacity: 0; visibility: hidden; transform: translateY(16px);
   transition: opacity .3s, transform .3s, visibility .3s;
@@ -636,11 +636,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wa-float.is-visible { opacity: 1; visibility: visible; transform: none; }
 /* some quando o rodapé entra na tela: ali o contato já está todo à mão */
 .wa-float.is-visible.at-footer { opacity: 0; visibility: hidden; transform: translateY(16px); }
-.wa-float-label {
-  padding: 7px 12px; border-radius: 8px;
-  background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .14);
-  font-size: 13px; font-weight: 700; color: var(--ink);
-}
 .wa-float-btn {
   position: relative; display: grid; place-items: center;
   width: 60px; height: 60px; border-radius: 50%;
@@ -828,7 +823,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .pro-name { font-size: 27px; }
   .btn { min-height: 52px; padding: 13px 26px; font-size: 14px; }
   .wa-float { right: 16px; bottom: 16px; }
-  .wa-float-label { display: none; }   /* no celular só o botão, para não tapar o conteúdo */
   .wa-float-btn { width: 54px; height: 54px; }
   .wa-float-btn .icon { width: 28px; height: 28px; }
 }
