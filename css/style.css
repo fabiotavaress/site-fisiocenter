@@ -491,8 +491,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: 27px; font-weight: 800; letter-spacing: -0.01em; color: var(--verde-700);
 }
 .contact-phone:hover { text-decoration: underline; text-underline-offset: 4px; }
-.contact-address { display: flex; gap: 12px; margin: 6px 0 20px; font-size: 17px; line-height: 1.5; color: var(--ink); }
-.contact-address .icon { margin-top: 2px; color: var(--verde); }
+/* Endereco e horario sao a mesma coisa: linha com icone. Tem que recuar igual.
+   Estavam em 34px e 30px, porque o icone e o gap daqui eram maiores. */
+.contact-address { display: flex; gap: 10px; margin: 6px 0 20px; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.contact-address .icon { width: 20px; height: 20px; margin-top: 3px; color: var(--verde); }
 .contact-hours { display: flex; gap: 10px; margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: var(--text); }
 .contact-hours .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--verde); }
 
