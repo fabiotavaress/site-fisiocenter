@@ -223,8 +223,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   min-height: calc(100vh - var(--header-h) - 1px);
   min-height: calc(calc(100 * var(--svh)) - var(--header-h) - 1px);
   /* padding-block, nunca o atalho padding: "padding: 56px 0" zera o recuo
-     lateral que vem do .container e o texto cola na borda da tela */
-  padding-block: 24px 92px;
+     lateral que vem do .container e o texto cola na borda da tela.
+     Os dois lados IGUAIS: com align-content:center o conteudo e centrado
+     dentro deste espaco, entao qualquer assimetria daqui vai direto para as
+     faixas. Em 24/92 davam 96,1px em cima e 164,1 embaixo — 68 de
+     diferenca, exatamente a do padding. A soma (116) nao muda. */
+  padding-block: 58px;
 }
 
 /* ---- coluna da palavra ---- */
@@ -388,9 +392,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .lead { margin: 20px auto 0; font-size: 18px; color: var(--muted); }
 .on-dark .lead, .section-deep .lead { color: rgba(255, 255, 255, .8); }
+/* a frase fica no lugar onde o resto do site usa .lead, entao usa a mesma
+   letra: Manrope, 18px, sem italico. Antes era Cormorant em italico, a
+   unica ocorrencia de italico no site. */
 .quote {
-  max-width: 660px; margin: 22px auto 0;
-  font-family: var(--serif); font-size: 24px; font-style: italic; line-height: 1.45; color: var(--muted);
+  max-width: 660px; margin: 20px auto 0;
+  font-size: 18px; line-height: 1.6; color: var(--muted);
 }
 .section-deep .quote { color: var(--lima-300); }
 
@@ -653,9 +660,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
   /* capa empilhada: a palavra, a foto grande, as credenciais.
      A foto fica ENTRE o texto e os selos para não virar rodapé da capa. */
+  /* empilhada nao ha centralizacao: aqui o padding E a faixa. Iguais pelo
+     mesmo motivo. */
   .hero-grid {
     display: flex; flex-direction: column; gap: 0;
-    min-height: 0; padding-block: 36px 48px;
+    min-height: 0; padding-block: 42px;
   }
   .hero-text { order: 1; align-self: auto; max-width: none; }
   .hero-foto { order: 2; align-self: auto; margin-top: 38px; }
