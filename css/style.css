@@ -205,12 +205,31 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    um passo só, sem mancha. O único grafismo é a forma orgânica atrás da
    foto, e ela existe para dar profundidade, não para enfeitar. */
 .hero {
-  position: relative; overflow: hidden;
-  /* verde muito claro na capa inteira, nao branco. O radial e so um claro
-     atras da foto, para a imagem nao nascer de um fundo chapado. */
+  position: relative; overflow: hidden; isolation: isolate;
+  /* verde muito claro na capa inteira, nao branco. Fica de reserva: o ::after
+     repete este degrade com alfa, e e ele que se ve. Se a foto de fundo nao
+     carregar, este aqui segura a capa sem mudanca visivel. */
   background:
     radial-gradient(980px 560px at 74% 6%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 64%),
     linear-gradient(168deg, #f6fbf9 0%, #f1f8f5 48%, #e8f4ee 100%);
+}
+/* Mesmo fundo fosco das outras secoes. A foto escolhida tem brilho medio 199,
+   clara de proposito: sob um veu claro ela vira textura sem puxar a capa
+   para o escuro. overflow:hidden ja estava em .hero, entao o inset negativo
+   nao vaza como vazou na secao de tratamentos. */
+.hero::before {
+  content: ""; position: absolute; inset: -60px; z-index: -1;
+  background: url("../assets/img/fundo-capa.jpg") center 45% / cover no-repeat;
+  filter: blur(28px) saturate(.45) brightness(1.05);
+  opacity: .85; pointer-events: none;
+}
+/* o veu leva junto o clarao atras da foto, que antes vinha do background da
+   .hero e ficaria escondido debaixo da imagem */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(980px 560px at 74% 6%, rgba(255, 255, 255, .78), rgba(255, 255, 255, 0) 64%),
+    linear-gradient(168deg, rgba(246, 251, 249, .93) 0%, rgba(241, 248, 245, .87) 48%, rgba(232, 244, 238, .93) 100%);
 }
 .hero-grid {
   display: grid;
@@ -850,7 +869,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    .86 no ponto mais fino o fundo efetivo fica em torno de 223 de brilho, que
    mantem o texto --ink bem acima do minimo de contraste. Abaixo disso a foto
    comeca a competir com a leitura. */
-#tratamentos { position: relative; isolation: isolate; }
+/* overflow:hidden e obrigatorio aqui: o ::before tem inset:-60px (para o
+   desfoque nao deixar borda clara na beirada) e .section-cream, ao
+   contrario de .section-deep, nao recorta nada. Sem isso a foto escura
+   vazava 60px para fora e aparecia como uma mancha preta no pe da capa e
+   no topo da secao seguinte. */
+#tratamentos { position: relative; isolation: isolate; overflow: hidden; }
 #tratamentos::before {
   content: ""; position: absolute; inset: -60px; z-index: -1;
   background: url("../assets/img/fundo-servicos.jpg") center 42% / cover no-repeat;
