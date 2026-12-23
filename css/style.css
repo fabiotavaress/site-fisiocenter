@@ -539,11 +539,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    Estavam em 34px e 30px, porque o icone e o gap daqui eram maiores. */
 .contact-address { display: flex; gap: 10px; margin: 6px 0 20px; font-size: 17px; line-height: 1.5; color: var(--ink); }
 .contact-address .icon { width: 20px; height: 20px; margin-top: 3px; color: var(--verde); }
-.contact-hours { display: flex; gap: 10px; margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: var(--text); }
-.contact-hours .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--verde); }
-/* o horario e longo e numa linha so ele avancava muito para a direita.
-   Duas linhas: os dias em cima, curtinho, e os dois turnos embaixo. */
-.contact-hours .horas > span { display: block; }
+/* Relogio a esquerda, texto num bloco so a direita. O bloco precisa de
+   flex:1 e min-width:0: sem isso ele encolhia ate a largura do texto mais
+   longo (251,6px dos 304 disponiveis) e a segunda linha ficava com folga
+   zero, encostada na borda — a um fio de quebrar em qualquer tela. */
+.contact-hours { display: flex; align-items: flex-start; gap: 10px; margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.contact-hours .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--verde); }
+.contact-hours .horas { flex: 1 1 auto; min-width: 0; text-align: left; }
+/* as duas linhas no mesmo recuo: mesmo display, mesmo alinhamento, margem e
+   padding zerados. So a de baixo ganha um respiro de 2px. */
+.contact-hours .horas > span { display: block; margin: 0; padding: 0; text-align: left; }
+.contact-hours .horas > span + span { margin-top: 2px; }
 
 /* botões do contato na medida da Longevi: mesma largura, ícone e texto
    começando na mesma linha vertical em todos eles */
