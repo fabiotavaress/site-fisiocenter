@@ -78,6 +78,9 @@ img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 700; line-height: 1.18; letter-spacing: -0.015em; text-wrap: balance; }
 .lead, .quote, .hero-sub { text-wrap: pretty; }
+/* dois textos na capa, como no site da Longevi: o longo no computador, um
+   mais curto no celular, onde cada linha custa altura da dobra */
+.sub-mobile { display: none; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 a { color: inherit; text-decoration: none; }
@@ -341,22 +344,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     0 18px 34px -14px rgba(0, 64, 46, .24),
     0 44px 72px -40px rgba(0, 64, 46, .34);
 }
-/* 4) selo sobre a foto, no canto de cima a esquerda: ali e parede, nao
-   cobre o letreiro da clinica nem a porta */
-.hero-selo {
-  position: absolute; z-index: 2; left: 18px; top: 18px;
-  display: inline-flex; align-items: center; gap: 8px;
-  margin: 0; padding: 9px 15px 9px 12px;
-  border: 1px solid rgba(0, 114, 79, .14); border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 2px 5px rgba(0, 64, 46, .08), 0 12px 24px -12px rgba(0, 64, 46, .3);
-}
-.hero-selo .icon { width: 17px; height: 17px; color: var(--verde-600); }
-.hero-selo strong {
-  font-size: 12.5px; font-weight: 800; letter-spacing: .04em;
-  text-transform: uppercase; color: var(--verde-800);
-}
-
 /* o endereço desceu para DEBAIXO da foto: em cima dela o cartão branco
    disputava atenção com o letreiro da clínica */
 .hero-foto figcaption {
@@ -444,28 +431,26 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* cards de serviço com foto no topo */
 .card-foto { padding: 0; overflow: hidden; }
-.card-foto > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.card-foto > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .card-body { display: flex; flex: 1; flex-direction: column; padding: 28px 28px 26px; }
 .card-body h3 { margin-bottom: 10px; }
 .card-body p { margin: 0; color: var(--muted); }
 
-/* Sao 5 cartoes numa grade de 3: o ultimo lugar da segunda linha ficava
-   vazio. Em 2 colunas sobrava do mesmo jeito (2+2+1). Em vez de centralizar
-   os que sobram, que so troca o buraco de lugar, o quinto ocupa os dois
-   lugares e fica deitado: foto a esquerda, texto a direita. A linha fecha
-   sem vao, e quem ganha destaque e o tratamento de escoliose, que e o
-   diferencial da clinica e o unico com secao e link proprios. */
-#tratamentos .grid-3 > :nth-child(5) { grid-column: span 2; flex-direction: row; }
-#tratamentos .grid-3 > :nth-child(5) > img {
-  flex: none; width: 46%; height: auto; min-height: 0;
-  aspect-ratio: auto; align-self: stretch;
-}
-#tratamentos .grid-3 > :nth-child(5) .card-body { justify-content: center; padding: 32px 34px; }
-/* .link-arrow tem margin-top:auto para colar no rodape dos cartoes em pe.
-   No cartao deitado, que e bem mais alto que seu texto, esse auto abria um
-   vao entre o paragrafo e o link. Aqui ele anda junto com o texto. */
-#tratamentos .grid-3 > :nth-child(5) .link-arrow { margin-top: 0; padding-top: 18px; }
-#tratamentos .grid-3 > :nth-child(5) h3 { margin-bottom: 12px; font-size: 22px; }
+/* Cinco cartoes IGUAIS numa grade simetrica: tres em cima, dois
+   centralizados embaixo. Seis colunas, cada cartao ocupando duas. Na
+   primeira linha eles caem em 1-2, 3-4 e 5-6; na segunda, em 2-3 e 4-5, o
+   que deixa exatamente uma coluna sobrando de cada lado — e dai vem a
+   centralizacao, sem margem chutada.
+   Todos tem a MESMA largura (2 colunas + 1 vao). Nenhum e esticado nem
+   deformado para tapar espaco vazio: a segunda linha simplesmente tem dois
+   cartoes, centrados. */
+#tratamentos .grid-3 { grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* 1fr nas linhas: sem isso cada linha se mede pelo proprio conteudo e as
+     duas ficavam com 434 e 432px. Agora as cinco tem a mesma altura. */
+  grid-auto-rows: 1fr; }
+#tratamentos .grid-3 > * { grid-column: span 2; }
+#tratamentos .grid-3 > :nth-child(4) { grid-column: 2 / span 2; }
+#tratamentos .grid-3 > :nth-child(5) { grid-column: 4 / span 2; }
 
 /* ---------- Blocos texto + imagem ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 72px; align-items: start; }
@@ -710,23 +695,65 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
      A foto fica ENTRE o texto e os selos para não virar rodapé da capa. */
   /* empilhada nao ha centralizacao: aqui o padding E a faixa. Iguais pelo
      mesmo motivo. */
+  /* Empilhada, a capa ocupa UMA DOBRA EXATA, como no site da Longevi. As
+     medidas que decidem altura saem de --svh (1% da altura real da tela,
+     1svh onde o navegador suporta) e nao de px fixo: numa tela baixa tudo
+     encolhe junto em vez de estourar, e numa alta sobra respiro. */
   .hero-grid {
     display: flex; flex-direction: column; gap: 0;
-    min-height: 0; padding-block: 42px;
+    /* min E max: so com a altura TRAVADA o flex tem folga negativa para
+       espremer. So com min-height o container cresce junto com o conteudo e
+       nada encolhe — foi o que aconteceu antes. */
+    min-height: calc(100vh - var(--header-h) - 1px);
+    min-height: calc(calc(100 * var(--svh)) - var(--header-h) - 1px);
+    max-height: calc(100vh - var(--header-h) - 1px);
+    max-height: calc(calc(100 * var(--svh)) - var(--header-h) - 1px);
+    padding-block: clamp(14px, calc(2.4 * var(--svh)), 34px);
   }
+  /* texto e cartoes nao cedem: se cedessem, a letra e os cartoes e que
+     seriam espremidos. Quem absorve tudo e a foto. */
+  .hero-text, .hero-cartoes { flex: none; }
+  .hero-kicker { margin-bottom: clamp(7px, calc(1.3 * var(--svh)), 18px); font-size: 11px; letter-spacing: .13em; }
+  .hero-actions { gap: 8px; }
+  .hero-actions .btn { min-height: clamp(44px, calc(6.2 * var(--svh)), 58px); }
+  .hero-foto figcaption { margin-top: clamp(8px, calc(1.5 * var(--svh)), 18px); }
   .hero-text { order: 1; align-self: auto; max-width: none; }
-  .hero-foto { order: 2; align-self: auto; margin-top: 38px; }
-  /* empilhada nao ha coluna para acompanhar: a proporcao do arquivo, sem corte */
-  .hero-foto img { flex: none; aspect-ratio: 4 / 3; min-height: 0; border-radius: 18px; }
+  /* a foto e a peca elastica: flex:1 faz ela ficar com o que sobra da dobra
+     depois que texto, botoes, endereco e cartoes pegam o deles. Numa tela
+     alta ela cresce ate o teto; numa baixa encolhe ate o piso, em vez de
+     empurrar o resto para fora. */
+  .hero-foto { order: 2; align-self: auto; flex: 1 1 auto; min-height: 0;
+    margin-top: clamp(10px, calc(2 * var(--svh)), 34px); }
+  /* altura pela tela, nao pela proporcao: e o que a Longevi faz com o
+     emblema dela. object-fit:cover ja estava, entao corta, nunca estica. */
+  .hero-foto img { flex: 1 1 auto; aspect-ratio: auto; height: auto;
+    min-height: clamp(96px, calc(14 * var(--svh)), 150px);
+    max-height: clamp(160px, calc(34 * var(--svh)), 360px);
+    border-radius: 18px; }
   /* da largura total para baixo sobra espaço, e aí colunas iguais ficam
      mais arrumadas que larguras proporcionais ao texto */
-  .hero-cartoes { order: 3; align-self: auto; margin-top: 28px;
+  .hero-cartoes { order: 3; align-self: auto;
+    margin-top: clamp(9px, calc(1.7 * var(--svh)), 26px);
     grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hero h1 { font-size: clamp(32px, 7.4vw, 44px); }
-  .hero-sub { max-width: none; font-size: 16.5px; }
+  /* os tres cartoes saem no celular: numa dobra so, o espaco deles rende
+     mais na fotografia da clinica. A informacao deles continua inteira no
+     computador e no tablet. Como a foto e flex:1, ela recebe esse espaco
+     sozinha, sem nenhum ajuste de altura. */
+  .hero-cartoes { display: none; }
+  /* o teto por --svh e o que impede o titulo de comer a dobra numa tela baixa */
+  .hero h1 { font-size: clamp(24px, min(7.4vw, calc(4 * var(--svh))), 44px); }
+  .hero-sub { max-width: none; line-height: 1.55;
+    font-size: clamp(14.5px, calc(1.95 * var(--svh)), 16.5px);
+    margin-block: clamp(8px, calc(1.5 * var(--svh)), 22px) clamp(10px, calc(2.1 * var(--svh)), 32px); }
   .hero-actions .btn { flex: 1 1 100%; }
 
+  /* tablet: duas colunas. Quatro colunas com cada cartao em duas da o mesmo
+     resultado e permite centralizar o quinto, que fica sozinho na ultima
+     linha, em vez de deixa-lo encostado na esquerda. */
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #tratamentos .grid-3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #tratamentos .grid-3 > :nth-child(4) { grid-column: span 2; }
+  #tratamentos .grid-3 > :nth-child(5) { grid-column: 2 / span 2; }
   .split, .split-reverse { grid-template-columns: 1fr; gap: 36px; }
   .contact-grid { grid-template-columns: 1fr 1fr; }
   .contact-brand { grid-column: 1 / -1; }
@@ -749,8 +776,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .section { padding: 60px 0; }
   /* celular: duas colunas, e o terceiro cartão — de texto mais longo —
      ocupa a linha inteira, em vez de sobrar sozinho e apertado */
-  .hero-cartoes { grid-template-columns: 1fr 1fr; }
-  .hero-cartoes li:last-child { grid-column: 1 / -1; }
+  /* 3 colunas tambem no celular. Em 2 colunas eles viravam duas linhas e
+     custavam 259px — mais que a foto inteira — numa dobra de 751. */
+  .hero-cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .hero-cartoes li { padding: clamp(7px, calc(1.1 * var(--svh)), 16px) 5px; }
+  .hero-cartoes .icon { width: 17px; height: 17px; margin-bottom: clamp(3px, calc(.7 * var(--svh)), 10px); }
+  .hero-cartoes strong { font-size: 11.5px; }
+  .hero-cartoes span { font-size: 10px; }
+  .sub-desktop { display: none; }
+  .sub-mobile { display: inline; }
   /* contato no celular, como o da Longevi: coluna unica centralizada, cada
      bloco num cartao, e titulo em etiqueta entre dois risquinhos */
   .contact-grid {
@@ -783,12 +817,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .map { height: 300px; }
   .map iframe { top: 0; height: 100%; }
   .grid-3, .grid-2, .team, .features-2 { grid-template-columns: 1fr; }
-  /* numa coluna so nao ha vao para fechar: o quinto volta a ser um cartao
-     normal, em pe, senao a foto deitada fica uma tira estreita */
-  #tratamentos .grid-3 > :nth-child(5) { grid-column: span 1; flex-direction: column; }
-  #tratamentos .grid-3 > :nth-child(5) > img { width: 100%; aspect-ratio: 16 / 10; }
-  #tratamentos .grid-3 > :nth-child(5) .card-body { padding: 28px 28px 26px; }
-  #tratamentos .grid-3 > :nth-child(5) h3 { font-size: 19px; }
+  /* uma coluna: nenhum span, cada cartao na largura toda */
+  #tratamentos .grid-3 { grid-template-columns: 1fr; }
+  #tratamentos .grid-3 > *,
+  #tratamentos .grid-3 > :nth-child(4),
+  #tratamentos .grid-3 > :nth-child(5) { grid-column: auto; }
   .facts { grid-template-columns: 1fr; }
   .facts li { border-left: 0; }
   .facts li + li { border-top: 1px solid var(--line); }
