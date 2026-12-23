@@ -475,16 +475,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .plan:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0, 0, 0, .22); }
 
 /* ---------- Contato ---------- */
-/* Colunas de ALTURA IGUAL: cada uma termina no seu bloco de botões, e o
-   margin-top:auto empurra esse bloco para a base — assim os botões das três
-   colunas ficam na mesma linha, em vez de cada um parar onde o texto acabou. */
+/* Mesmas proporções e mesmo alinhamento do contato da Longevi: as colunas
+   começam juntas no topo (align-items: start) e cada uma acaba onde seu texto
+   acaba — o botão de "Endereço" fica acima dos de "Agendamento", como lá. */
 .contact-grid {
-  display: grid; grid-template-columns: .85fr 1fr 1fr; gap: 48px; align-items: stretch;
+  display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 48px; align-items: start;
   margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--line);
 }
 .contact-brand { align-self: center; }
-.contact-brand img { width: 200px; height: auto; }
-.contact-col { display: flex; flex-direction: column; }
+.contact-brand img { width: 260px; height: auto; }
 .contact-title { margin: 0 0 8px; font-size: 24px; }
 .contact-text { margin: 0 0 4px; font-size: 15px; color: var(--muted); }
 .contact-phone {
@@ -492,15 +491,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: 27px; font-weight: 800; letter-spacing: -0.01em; color: var(--verde-700);
 }
 .contact-phone:hover { text-decoration: underline; text-underline-offset: 4px; }
-.contact-address { display: flex; gap: 12px; margin: 6px 0 14px; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.contact-address { display: flex; gap: 12px; margin: 6px 0 20px; font-size: 17px; line-height: 1.5; color: var(--ink); }
 .contact-address .icon { margin-top: 2px; color: var(--verde); }
-.contact-hours { display: flex; gap: 10px; margin: 0 0 18px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.contact-hours { display: flex; gap: 10px; margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: var(--text); }
 .contact-hours .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--verde); }
 
-/* todos os botões do contato com a MESMA largura e alinhados à esquerda */
-.contact-col .btn { width: 270px; max-width: 100%; justify-content: flex-start; padding-left: 26px; padding-right: 22px; }
-.contact-col .btn + .btn { margin-top: 10px; }
-.contact-col .btn:first-of-type { margin-top: auto; }
+/* botões do contato na medida da Longevi: mesma largura, ícone e texto
+   começando na mesma linha vertical em todos eles */
+.contact-col .btn { width: 270px; max-width: 100%; justify-content: flex-start; padding-left: 40px; padding-right: 24px; }
+.contact-col .btn .icon { width: 22px; height: 22px; }
+.contact-ig { margin-top: 10px; }
 
 /* ---------- Mapa ----------
    Mesma moldura e mesma altura dos outros dois sites: largura inteira,
@@ -613,9 +613,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split, .split-reverse { grid-template-columns: 1fr; gap: 36px; }
-  .contact-grid { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
-  .contact-brand { grid-column: 1 / -1; justify-self: start; }
-  .contact-brand img { width: 170px; }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .contact-brand { grid-column: 1 / -1; }
+  .contact-brand img { width: 220px; margin-inline: auto; }
   .split-media { position: static; }
   .split-reverse .split-media { order: -1; }
   .features-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -623,8 +623,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .facts li:nth-child(odd) { border-left: 0; }
   .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
   .plans { grid-template-columns: repeat(3, 1fr); }
-  .map { height: 340px; }
-  .contact-col .btn { width: 100%; justify-content: center; padding-inline: 22px; }
+  .map { height: 320px; }
 }
 
 /* ---------- Celular ---------- */
@@ -638,8 +637,32 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
      ocupa a linha inteira, em vez de sobrar sozinho e apertado */
   .hero-cartoes { grid-template-columns: 1fr 1fr; }
   .hero-cartoes li:last-child { grid-column: 1 / -1; }
-  .contact-grid { grid-template-columns: 1fr; }
-  .contact-col .btn:first-of-type { margin-top: 20px; }
+  /* contato no celular, como o da Longevi: coluna unica centralizada, cada
+     bloco num cartao, e titulo em etiqueta entre dois risquinhos */
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr); gap: 16px; text-align: center;
+    margin-bottom: 28px; padding-bottom: 0; border-bottom: 0;
+  }
+  .contact-brand { margin-bottom: 12px; }
+  .contact-brand img { width: 170px; }
+  .contact-col {
+    padding: 26px 20px 24px; border: 1px solid var(--line); border-radius: 20px;
+    background: var(--soft); box-shadow: var(--shadow-sm);
+  }
+  .contact-title {
+    display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--verde-700);
+  }
+  .contact-title::before, .contact-title::after { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .5; }
+  .contact-text { font-size: 14px; }
+  .contact-phone { margin-bottom: 14px; font-size: 26px; }
+  .contact-address, .contact-hours { justify-content: center; text-align: left; }
+  .contact-hours, .contact-address {
+    margin: 0 auto 20px; padding: 12px 14px; border-radius: 12px;
+    background: #fff; font-size: 15px; width: fit-content; max-width: 100%;
+  }
+  .contact-col .btn { width: 100%; justify-content: center; padding-left: 24px; }
+  .contact-ig { margin-top: 10px; }
   /* só no celular estreito o cartão do Google muda de lugar e o desvio de
      140px passa a cortar o mapa em vez do cartão: aí o iframe volta ao normal */
   .map { height: 300px; }
