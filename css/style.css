@@ -215,33 +215,40 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    foto, e ela existe para dar profundidade, não para enfeitar. */
 .hero {
   position: relative; overflow: hidden;
-  background: linear-gradient(168deg, #fff 0%, #fff 54%, #f7fbf9 82%, #f1f8f5 100%);
+  /* verde muito claro na capa inteira, nao branco. O radial e so um claro
+     atras da foto, para a imagem nao nascer de um fundo chapado. */
+  background:
+    radial-gradient(980px 560px at 74% 6%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 64%),
+    linear-gradient(168deg, #f6fbf9 0%, #f1f8f5 48%, #e8f4ee 100%);
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1.11fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
   grid-template-areas:
     "texto foto"
     "nota  foto";
   align-content: center;
-  gap: 0 60px;
+  gap: 0 52px;
   min-height: calc(100vh - var(--header-h) - 1px);
   min-height: calc(calc(100 * var(--svh)) - var(--header-h) - 1px);
   /* padding-block, nunca o atalho padding: "padding: 56px 0" zera o recuo
      lateral que vem do .container e o texto cola na borda da tela */
-  padding-block: 56px;
+  padding-block: 34px 44px;
 }
 
 /* ---- coluna da palavra ---- */
-.hero-text { grid-area: texto; align-self: end; max-width: 520px; }
+.hero-text { grid-area: texto; align-self: end; max-width: 540px; }
 .hero-kicker {
   margin: 0 0 20px; font-size: 12px; font-weight: 800;
   letter-spacing: .22em; text-transform: uppercase; color: var(--verde-700);
 }
 .hero h1 {
-  font-size: clamp(32px, 3.4vw, 48px); line-height: 1.07;
-  letter-spacing: -0.032em; font-weight: 800; text-wrap: balance;
+  font-size: clamp(34px, 3.9vw, 56px); line-height: 1.04;
+  letter-spacing: -0.036em; font-weight: 800; text-wrap: balance;
 }
+/* o destaque fica um tom mais fundo que o --verde puro: no fundo claro da
+   capa o puro vibra demais e rouba a leitura da primeira linha */
+.hero h1 .hl { color: var(--verde-600); }
 .hero-sub {
   margin: 22px 0 38px; max-width: 460px;
   font-size: 17px; line-height: 1.72; color: var(--muted);
@@ -254,7 +261,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .hero-actions .btn:not(.btn-outline) { box-shadow: 0 14px 30px -12px rgba(0, 114, 79, .75); }
 .hero-actions .btn:not(.btn-outline):hover { transform: translateY(-2px); box-shadow: 0 20px 38px -14px rgba(0, 114, 79, .8); }
-.hero-actions .btn-outline { border-width: 1.5px; }
+.hero-actions .btn-outline {
+  border-width: 1.5px; border-color: rgba(0, 114, 79, .42);
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 1px 2px rgba(0, 64, 46, .05);
+}
 .hero-actions .btn-outline:hover { transform: translateY(-2px); }
 .hero-actions .btn-outline .icon { width: 18px; height: 18px; transition: transform .25s var(--ease); }
 .hero-actions .btn-outline:hover .icon { transform: translateX(4px); }
@@ -270,23 +281,25 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
      restante é dividida igualmente, então os três títulos cabem numa
      linha e os três cartões têm a mesma altura, cheios até embaixo. */
   display: grid; grid-template-columns: repeat(3, auto);
-  gap: 8px; margin: 30px 0 0; padding: 0; list-style: none;
+  gap: 10px; margin: 32px 0 0; padding: 0; list-style: none;
 }
 .hero-cartoes li {
   display: flex; flex-direction: column; align-items: flex-start;
-  padding: 15px 13px 14px;
-  border: 1px solid var(--line); border-radius: 14px;
-  background: linear-gradient(180deg, #fff 0%, var(--verde-50) 100%);
-  box-shadow: 0 1px 2px rgba(0, 64, 46, .04);
+  padding: 18px 16px 17px;
+  border: 1px solid var(--verde-100); border-radius: 16px;
+  background: linear-gradient(180deg, #fff 0%, #f4faf7 100%);
+  box-shadow: 0 1px 2px rgba(0, 64, 46, .05), 0 10px 22px -16px rgba(0, 64, 46, .3);
 }
-.hero-cartoes .icon { width: 19px; height: 19px; margin-bottom: 9px; color: var(--verde); }
+/* o icone estava em 19px e na cor pura, quase sumindo no cartao claro.
+   Maior e um tom mais fundo ele vira a entrada de leitura do cartao. */
+.hero-cartoes .icon { width: 23px; height: 23px; margin-bottom: 11px; color: var(--verde-600); }
 .hero-cartoes strong {
-  font-size: 13.5px; font-weight: 800; line-height: 1.25;
+  font-size: 14px; font-weight: 800; line-height: 1.25;
   letter-spacing: -.005em; color: var(--verde-800);
 }
 /* 12px cabe "Cuidado individualizado" numa linha só: com 12,5px ele quebrava
    em duas e os outros dois cartões ganhavam 20px de vazio no pé. */
-.hero-cartoes span { margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.hero-cartoes span { margin-top: 5px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 
 /* ---- coluna da casa ---- */
 /* align-self:end, não center: assim a legenda do endereço termina na mesma
@@ -296,9 +309,31 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-foto img {
   position: relative; z-index: 1; display: block;
   width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-  border-radius: 22px;
-  box-shadow: 0 2px 4px rgba(0, 64, 46, .05), 0 16px 30px -14px rgba(0, 64, 46, .22), 0 36px 62px -38px rgba(0, 64, 46, .32);
+  border-radius: 24px;
+  /* o inset branco e o acabamento: separa a foto do fundo verde claro sem
+     precisar de moldura desenhada */
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .5),
+    0 2px 4px rgba(0, 64, 46, .05),
+    0 18px 34px -14px rgba(0, 64, 46, .24),
+    0 44px 72px -40px rgba(0, 64, 46, .34);
 }
+/* 4) selo sobre a foto, no canto de cima a esquerda: ali e parede, nao
+   cobre o letreiro da clinica nem a porta */
+.hero-selo {
+  position: absolute; z-index: 2; left: 18px; top: 18px;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0; padding: 9px 15px 9px 12px;
+  border: 1px solid rgba(0, 114, 79, .14); border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 64, 46, .08), 0 12px 24px -12px rgba(0, 64, 46, .3);
+}
+.hero-selo .icon { width: 17px; height: 17px; color: var(--verde-600); }
+.hero-selo strong {
+  font-size: 12.5px; font-weight: 800; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--verde-800);
+}
+
 /* o endereço desceu para DEBAIXO da foto: em cima dela o cartão branco
    disputava atenção com o letreiro da clínica */
 .hero-foto figcaption {
