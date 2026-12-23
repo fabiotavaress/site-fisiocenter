@@ -499,15 +499,30 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pro-list strong { color: var(--ink); font-weight: 700; }
 
 /* ---------- Convênios: parede de logos ---------- */
-.plans { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+/* Os 21 convenios fecham exatos em 7 colunas: 3 fileiras cheias. Em qualquer
+   outra contagem sobra resto, e em 5 colunas sobrava UM cartao sozinho na
+   ponta da ultima fileira. Por isso flex-wrap e nao grid: a base de cada
+   cartao e a mesma fracao que o grid daria, as fileiras cheias ficam
+   identicas, mas a ULTIMA se centraliza sozinha. Assim nenhuma largura de
+   tela deixa cartao orfao encostado na esquerda. */
+.plans {
+  --cols: 7; --gap: 12px;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: var(--gap); margin: 0; padding: 0; list-style: none;
+}
 .plan {
-  display: grid; gap: 8px; place-items: center; align-content: start;
-  padding: 14px 10px 12px; background: #fff; border-radius: var(--radius);
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 13px 9px 11px;
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
   transition: transform .25s ease, box-shadow .25s ease;
 }
-.plan img { width: 100%; max-width: 120px; height: auto; object-fit: contain; }
-.plan span { color: var(--ink); font-size: .73rem; font-weight: 700; line-height: 1.3; text-align: center; }
-.plan:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(0, 0, 0, .22); }
+/* caixa de imagem padronizada: todo logo recebe a MESMA area e se acomoda
+   dentro dela pela propria proporcao, sem distorcer nem recortar */
+.plan img { width: 100%; height: 48px; max-width: none; object-fit: contain; }
+.plan span { color: var(--ink); font-size: 11.5px; font-weight: 700; line-height: 1.25; text-align: center; }
+.plan:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 0, 0, .2); }
 
 /* ---------- Contato ---------- */
 /* Mesmas proporções e mesmo alinhamento do contato da Longevi: as colunas
@@ -604,7 +619,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Telas médias ---------- */
 @media (max-width: 1180px) {
   .split { gap: 48px; }
-  .plans { grid-template-columns: repeat(4, 1fr); }
 }
 
 @media (max-width: 1000px) {
@@ -659,7 +673,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .facts { grid-template-columns: repeat(2, 1fr); margin-top: 44px; }
   .facts li:nth-child(odd) { border-left: 0; }
   .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .plans { grid-template-columns: repeat(3, 1fr); }
   .map { height: 320px; }
 }
 
@@ -705,8 +718,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .map { height: 300px; }
   .map iframe { top: 0; height: 100%; }
   .grid-3, .grid-2, .team, .features-2 { grid-template-columns: 1fr; }
-  .plans { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .plan img { max-width: 96px; }
   .facts { grid-template-columns: 1fr; }
   .facts li { border-left: 0; }
   .facts li + li { border-top: 1px solid var(--line); }
@@ -724,3 +735,42 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; translate: none; }
 }
+
+/* O vao do cabecalho e o recuo da secao sao globais e valem para o site
+   inteiro. Aqui eles encolhem SO dentro de #convenios: com 21 cartoes baixos
+   a mancha ficou curta, e o respiro de 84+60px sobrava em volta dela. */
+#convenios { padding-block: 72px; position: relative; isolation: isolate; }
+#convenios .section-head { margin-bottom: 42px; }
+
+/* Fundo de foto SO aqui. #escoliose tambem e .section-deep e continua com o
+   verde chapado e as barras: o pedido foi para esta secao. */
+/* A foto entra desfocada e escura, como textura e nao como paisagem. Por isso
+   a fachada de 960px basta: o blur de 26px apaga qualquer detalhe que a
+   resolucao maior traria. O inset negativo tira as bordas claras que o blur
+   cria na beirada. */
+#convenios::before {
+  content: ""; position: absolute; inset: -60px; z-index: -1;
+  background: url("../assets/img/fachada.jpg") center 38% / cover no-repeat;
+  filter: blur(24px) saturate(.62) brightness(.72);
+  opacity: .85; pointer-events: none;
+}
+/* veu verde por cima da foto: segura o contraste do texto branco e mantem a
+   secao dentro da identidade, em vez de virar foto com letra em cima.
+   Substitui aqui as barras de lima do .section-deep::after. */
+#convenios::after {
+  inset: 0; right: auto; bottom: auto; width: 100%; height: 100%;
+  background: linear-gradient(180deg,
+    rgba(0, 64, 46, .88) 0%, rgba(0, 64, 46, .6) 45%, rgba(0, 64, 46, .88) 100%);
+  -webkit-mask-image: none; mask-image: none;
+  opacity: 1; z-index: -1;
+}
+
+/* ---------- Convenios: colunas por largura ----------
+   Num bloco so e em ordem decrescente de proposito. Espalhados pelos media
+   queries do resto do arquivo, a ordem no CSS decidia o vencedor e um
+   degrau largo escrito depois sobrescrevia um estreito escrito antes. */
+@media (max-width: 1180px) { .plans { --cols: 6; } }
+@media (max-width: 1000px) { .plans { --cols: 5; } }
+@media (max-width:  860px) { .plans { --cols: 4; } }
+@media (max-width:  620px) { .plans { --cols: 3; --gap: 10px; } .plan img { height: 44px; } }
+@media (max-width:  430px) { .plans { --cols: 2; } }
