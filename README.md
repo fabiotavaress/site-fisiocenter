@@ -89,6 +89,14 @@ recortadas em 16:10 e salvas a 880x550:
 | `servico-pilates.jpg` | 36833355 |
 | `servico-escoliose.jpg` | 20860590 |
 | `rpg-1.jpg` | 20860579 |
+| `fundo-servicos.jpg` | 29807423 |
+| `fundo-escoliose.jpg` | 5794053 |
+
+As duas `fundo-*.jpg` são fundo das seções, não ilustração: entram desfocadas
+em 24px com um véu por cima, então estão em 1800x1000 e não maiores. Acima
+disso o arquivo pesa mais sem mudar nada na tela, porque o desfoque apaga o
+detalhe que a resolução extra traria. Vieram em retrato do Pexels e foram
+recortadas em paisagem pelo terço superior.
 
 A licença do Pexels permite uso comercial e não exige crédito. Duas regras dela
 valem para este site: não dá para insinuar que as pessoas das fotos endossam a
