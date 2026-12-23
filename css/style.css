@@ -541,6 +541,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .contact-address .icon { width: 20px; height: 20px; margin-top: 3px; color: var(--verde); }
 .contact-hours { display: flex; gap: 10px; margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: var(--text); }
 .contact-hours .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--verde); }
+/* o horario e longo e numa linha so ele avancava muito para a direita.
+   Duas linhas: os dias em cima, curtinho, e os dois turnos embaixo. */
+.contact-hours .horas > span { display: block; }
 
 /* botões do contato na medida da Longevi: mesma largura, ícone e texto
    começando na mesma linha vertical em todos eles */

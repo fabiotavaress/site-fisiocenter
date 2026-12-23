@@ -73,6 +73,37 @@ Tiradas da própria logo, com o conta-gotas:
 
 Os tons `-600`/`-700` existem porque o verde da logo, puro, tem contraste 3,95:1 sobre branco — passa para título grande, não para texto pequeno. Botão, link e rótulo usam os escurecidos, que passam em AA.
 
+## De onde vêm as fotos
+
+As duas da fachada (`fachada-capa.jpg` e `fachada.jpg`) são da própria clínica,
+tiradas do site antigo. Não substituir.
+
+As cinco dos cartões de tratamento vieram do **Pexels** (pexels.com), em 2026-12-23,
+recortadas em 16:10 e salvas a 880x550:
+
+| arquivo | foto no Pexels |
+|---|---|
+| `servico-rpg.jpg` | 5793794 |
+| `servico-ortopedia.jpg` | 4506169 |
+| `servico-hidroterapia.jpg` | 7222573 |
+| `servico-pilates.jpg` | 36833355 |
+| `servico-escoliose.jpg` | 20860590 |
+
+A licença do Pexels permite uso comercial e não exige crédito. Duas regras dela
+valem para este site: não dá para insinuar que as pessoas das fotos endossam a
+clínica, e por isso nenhum texto alternativo diz que a cena foi feita "na
+Fisiocenter"; e as fotos não podem virar marca ou logotipo.
+
+Duas imagens continuam as antigas de propósito:
+
+- `escoliose-raiox.png` — é uma radiografia com as vértebras coloridas mostrando
+  a curva. Os raios-X de banco são de tórax e não mostram escoliose: trocar
+  deixaria a página menos correta.
+- `rpg-1.png` — é ilustração de postura antes/depois, não fotografia.
+
+O ideal, quando a clínica puder, é fotografar as salas, os aparelhos e a piscina
+de verdade. Foto de banco resolve a nitidez, mas é cena de outra clínica.
+
 ## O que ainda falta
 
 ### Confirmar com a clínica
