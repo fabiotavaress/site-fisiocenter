@@ -198,15 +198,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
        uma régua de ganho de amplitude.
    ========================================================= */
 
-/* escala de barras: aparece antes dos rótulos e cresce da esquerda para a direita */
-.escala { display: flex; align-items: flex-end; gap: 5px; height: 22px; margin-bottom: 18px; }
-.escala i { width: 4px; border-radius: 2px; background: var(--lima-700); opacity: .9; }
-.escala i:nth-child(1) { height: 30%; }
-.escala i:nth-child(2) { height: 50%; }
-.escala i:nth-child(3) { height: 72%; }
-.escala i:nth-child(4) { height: 100%; }
-.escala-centro { justify-content: center; }
-.on-dark .escala i, .section-deep .escala i { background: var(--lima); }
 
 /* ---------- Capa ----------
    Duas colunas que se equilibram: a palavra à esquerda, a casa à direita.
@@ -233,7 +224,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   min-height: calc(calc(100 * var(--svh)) - var(--header-h) - 1px);
   /* padding-block, nunca o atalho padding: "padding: 56px 0" zera o recuo
      lateral que vem do .container e o texto cola na borda da tela */
-  padding-block: 34px 44px;
+  padding-block: 24px 92px;
 }
 
 /* ---- coluna da palavra ---- */
@@ -302,10 +293,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-cartoes span { margin-top: 5px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 
 /* ---- coluna da casa ---- */
-/* align-self:end, não center: assim a legenda do endereço termina na mesma
-   linha de base dos três cartões da coluna de texto. Centrada, a coluna da
-   foto sobrava 17px em cima e 17px embaixo e nada fechava com nada. */
-.hero-foto { grid-area: foto; align-self: end; position: relative; margin: 0; }
+/* align-self:start: a foto comeca na mesma linha do kicker, nao no pe da
+   coluna. Com "end" ela nascia 91px mais abaixo que o texto e abria um vazio
+   entre o cabecalho e o topo da imagem. O preco e que a legenda do endereco
+   nao termina mais junto com os tres cartoes — a troca foi deliberada: o
+   encontro no topo pesa mais que o encontro no pe, porque e o topo que se ve
+   primeiro. */
+.hero-foto { grid-area: foto; align-self: start; position: relative; margin: 0; }
 .hero-foto img {
   position: relative; z-index: 1; display: block;
   width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
