@@ -299,10 +299,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    nao termina mais junto com os tres cartoes — a troca foi deliberada: o
    encontro no topo pesa mais que o encontro no pe, porque e o topo que se ve
    primeiro. */
-.hero-foto { grid-area: foto; align-self: start; position: relative; margin: 0; }
+/* stretch + flex column: a coluna da foto ganha a altura da linha do grid,
+   que e a da coluna esquerda, e a imagem come toda a sobra que a legenda do
+   endereco nao usa. Assim a foto termina na mesma linha dos tres cartoes.
+   Antes ela parava 91px acima e abria um vazio ali embaixo.
+   object-fit:cover ja estava: a imagem corta, nunca estica. */
+.hero-foto { grid-area: foto; align-self: stretch; position: relative; margin: 0;
+  display: flex; flex-direction: column; }
 .hero-foto img {
   position: relative; z-index: 1; display: block;
-  width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  width: 100%; flex: 1 1 auto; min-height: 380px; object-fit: cover; object-position: 50% 42%;
   border-radius: 24px;
   /* o inset branco e o acabamento: separa a foto do fundo verde claro sem
      precisar de moldura desenhada */
@@ -331,7 +337,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* o endereço desceu para DEBAIXO da foto: em cima dela o cartão branco
    disputava atenção com o letreiro da clínica */
 .hero-foto figcaption {
-  position: relative; z-index: 1;
+  position: relative; z-index: 1; flex: none;
   display: flex; align-items: center; gap: 9px;
   margin-top: 18px; padding-left: 2px;
   font-size: 13.5px; letter-spacing: .01em; color: var(--muted);
@@ -355,20 +361,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Seções ---------- */
 /* 84px em cima e embaixo, o respiro do site do Loteamento. Simétrico de
    propósito: qualquer override de um lado só desequilibra a seção. */
-.section { position: relative; padding: 84px 0; }
+/* 72px: a mesma faixa que #convenios ja usava, agora padrao em todas. As
+   outras estavam em 84 e a barra acima de "Nossos servicos" ficava grande
+   demais. O celular ja reduzia para 72 e 60 mais abaixo. */
+.section { position: relative; padding: 72px 0; }
 .section-soft { background: var(--soft); }
 .section-cream { background: var(--cream); }
 .section-deep { background: var(--verde-900); color: rgba(255, 255, 255, .8); overflow: hidden; }
 .section-deep h2, .section-deep h3 { color: #fff; }
 /* a escala, em tamanho grande, no canto de baixo à direita: barras verticais
    reveladas por uma máscara na diagonal, dando a sensação de ganho */
-.section-deep::after {
-  content: ""; position: absolute; right: -30px; bottom: -30px; width: 560px; height: 340px;
-  background: repeating-linear-gradient(90deg, var(--lima) 0 8px, transparent 8px 30px);
-  -webkit-mask-image: linear-gradient(62deg, transparent 36%, #000 100%);
-  mask-image: linear-gradient(62deg, transparent 36%, #000 100%);
-  opacity: .16; pointer-events: none;
-}
+
 .section > .container { position: relative; z-index: 1; }
 
 .section-head { max-width: 780px; margin: 0 auto 60px; text-align: center; }
@@ -656,7 +659,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   }
   .hero-text { order: 1; align-self: auto; max-width: none; }
   .hero-foto { order: 2; align-self: auto; margin-top: 38px; }
-  .hero-foto img { border-radius: 18px; }
+  /* empilhada nao ha coluna para acompanhar: a proporcao do arquivo, sem corte */
+  .hero-foto img { flex: none; aspect-ratio: 4 / 3; min-height: 0; border-radius: 18px; }
   /* da largura total para baixo sobra espaço, e aí colunas iguais ficam
      mais arrumadas que larguras proporcionais ao texto */
   .hero-cartoes { order: 3; align-self: auto; margin-top: 28px;
@@ -742,7 +746,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* O vao do cabecalho e o recuo da secao sao globais e valem para o site
    inteiro. Aqui eles encolhem SO dentro de #convenios: com 21 cartoes baixos
    a mancha ficou curta, e o respiro de 84+60px sobrava em volta dela. */
-#convenios { padding-block: 72px; position: relative; isolation: isolate; }
+#convenios { position: relative; isolation: isolate; }  /* os 72px vem de .section */
 #convenios .section-head { margin-bottom: 42px; }
 
 /* Fundo de foto SO aqui. #escoliose tambem e .section-deep e continua com o
