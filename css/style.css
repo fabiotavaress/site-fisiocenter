@@ -537,13 +537,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .contact-phone:hover { text-decoration: underline; text-underline-offset: 4px; }
 /* Endereco e horario sao a mesma coisa: linha com icone. Tem que recuar igual.
    Estavam em 34px e 30px, porque o icone e o gap daqui eram maiores. */
-.contact-address { display: flex; gap: 10px; margin: 6px 0 20px; font-size: 17px; line-height: 1.5; color: var(--ink); }
+/* margin-left -30px nas duas linhas com icone: o icone fica pendurado na
+   calha de 48px e o TEXTO nasce em 0, na mesma vertical do titulo, do
+   telefone e dos botoes, que ja estavam todos em 0. Antes o texto caia em
+   30 (icone 20 + gap 10) e era a unica coisa da coluna fora da linha.
+   No celular o bloco vira cartao branco centralizado com margin:0 auto,
+   que zera este recuo sozinho. */
+.contact-address { display: flex; gap: 10px; margin: 6px 0 20px -30px; font-size: 17px; line-height: 1.5; color: var(--ink); }
 .contact-address .icon { width: 20px; height: 20px; margin-top: 3px; color: var(--verde); }
 /* Relogio a esquerda, texto num bloco so a direita. O bloco precisa de
    flex:1 e min-width:0: sem isso ele encolhia ate a largura do texto mais
    longo (251,6px dos 304 disponiveis) e a segunda linha ficava com folga
    zero, encostada na borda — a um fio de quebrar em qualquer tela. */
-.contact-hours { display: flex; align-items: flex-start; gap: 10px; margin: -6px 0 18px; font-size: 15px; line-height: 1.5; color: var(--text); }
+.contact-hours { display: flex; align-items: flex-start; gap: 10px; margin: -6px 0 18px -30px; font-size: 15px; line-height: 1.5; color: var(--text); }
 .contact-hours .icon { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--verde); }
 .contact-hours .horas { flex: 1 1 auto; min-width: 0; text-align: left; }
 /* as duas linhas no mesmo recuo: mesmo display, mesmo alinhamento, margem e
@@ -667,6 +673,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split, .split-reverse { grid-template-columns: 1fr; gap: 36px; }
+  /* aqui a coluna ja encosta na borda do container: nao ha calha para o
+     icone ficar pendurado, e o -30px jogava tres elementos para fora da
+     tela. Volta ao recuo normal, com o icone dentro. */
+  .contact-address, .contact-hours { margin-left: 0; }
   .contact-grid { grid-template-columns: 1fr 1fr; }
   .contact-brand { grid-column: 1 / -1; }
   .contact-brand img { width: 220px; margin-inline: auto; }
